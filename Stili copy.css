@@ -1,0 +1,46 @@
+.navigationMenu {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    background-color: #004aad;
+
+    padding: 5px;
+
+    position: fixed;
+    height: 130px;
+    top: 0px;
+    left: 0px;
+    Right: 0px;
+}
+
+.navigationOptions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+
+}
+
+.navigationOptions > div, .navigationOptions > a {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    
+    border-width: 2px;
+    border-style: solid;
+    border-color: black;
+
+    height:100px;
+    padding: 30px;
+    
+}
+
+.navigationOptions > a:link, .navigationOptions > a:visited, .navigationOptions > a:hover, .navigationOptions > a:active {
+    text-decoration: none;
+}
+
