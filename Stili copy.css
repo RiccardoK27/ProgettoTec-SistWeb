@@ -1,46 +1,121 @@
 .navigationMenu {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: flex;
     justify-content: space-between;
     align-items: center;
     align-content: center;
     background-color: #004aad;
 
-    padding: 5px;
-
     position: fixed;
-    height: 130px;
+    height: 100px;
     top: 0px;
     left: 0px;
     Right: 0px;
 }
 
-.navigationOptions {
+.navigationOptions { /*I need to work on what happens when the page shrinks, i.e. when you zoom in.*/
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
     align-content: center;
 
+    position:fixed;
+    top: 0px;
+    left: 30%;
+    right: 25%;
 }
 
-.navigationOptions > div, .navigationOptions > a {
+.navigationOptions > a {
     color: white;
-    font-size: 20px;
+    font-size: 28px;
     text-align: center;
-    
-    border-width: 2px;
-    border-style: solid;
-    border-color: black;
+    line-height: 100px; /*Is this the best way to center the text?*/
+    font-family: Georgia, Times, 'Times New Roman', serif;
 
-    height:100px;
-    padding: 30px;
-    
+    height: 100px;
+    width: 33.3%;
+
 }
 
-.navigationOptions > a:link, .navigationOptions > a:visited, .navigationOptions > a:hover, .navigationOptions > a:active {
+.navigationOptions > a:link, .navigationOptions > a:visited,
+.navigationOptions > a:hover, .navigationOptions > a:active {
     text-decoration: none;
 }
 
+.navigationOptions > a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background-color: #3685ec;
+    min-height: 267px;
+}
+
+.footer__mainLink {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 37px;
+}
+
+.footer__mainLink .footer__link {
+    font-size: 18px;
+    line-height: 24px;
+    color: white;
+    margin: 10px 0;
+    text-align: center;
+    padding: 0 70px;
+    position: relative;
+    text-decoration: none;
+}
+
+.footer__mainLink .footer__link:before {
+    content: "";
+    height: 16px;
+    width: 1px;
+    left: 0;
+    position: absolute;
+    background-color: white;
+    top: 50%;
+    transform: translatey(-50%);
+}
+
+.footer__bottom {
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer__copy {
+    padding-top: 15px;
+    font-size: 14px;
+    color: white;
+}
+
+.footer__socials {
+    text-align: right;
+    padding-bottom: 25px;
+    display: flex;
+    text-decoration: none;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer__socials a {
+    margin-left: 25px;
+}
+
+.footer__socials {
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+ .logos{
+    width: 30px;
+    height: 30px;
+ }
