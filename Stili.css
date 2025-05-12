@@ -47,7 +47,7 @@
     /*Questo valore sopra viene cambiato quando la larghezza dello schermo è inferiore a 750px.*/
 }
 
-#sideMenuButton, #loginButton {
+#sideMenuButton, #loginButton, #registrationButton {
     color:#004aad;
     background-color: white;
     font-size: 24px;
@@ -56,7 +56,7 @@
     text-decoration: none;
 }
 
-#sideMenuButton:hover, #loginButton:hover {
+#sideMenuButton:hover, #loginButton:hover, #registrationButton:hover {
     background-color: rgba(255,255,255,0.80);
 }
 
@@ -68,7 +68,7 @@
     align-items: center;
     align-content: center;
 
-    flex-basis: 50%; /*Specifies initial width relative to its flex parent, namely navigationMenu.*/
+    flex-basis: 50%; /*Specifies initial width relative to its flex parent, namely navigationBar.*/
 }
 
 #navigationBarOptions > div {
@@ -85,6 +85,22 @@
     text-decoration: none;
 }
 
+#login_and_registration {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+
+    height: 100%;
+    padding: 2px;
+}
+
+#login_and_registration > a {
+    font-size: 20px;
+    padding: 2px;
+    height: 34px;
+}
+
 #translucentBackground {
     display:none;
     background-color: rgba(255,255,255,0.7);
@@ -96,76 +112,6 @@
     z-index: 1;
 }
 
-footer {
-    background-color: #3685ec;
-    min-height: 267px;
-}
-
-.footer__mainLink {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding-top: 37px;
-}
-
-.footer__mainLink .footer__link {
-    font-size: 18px;
-    line-height: 24px;
-    color: white;
-    margin: 10px 0;
-    text-align: center;
-    padding: 0 70px;
-    position: relative;
-    text-decoration: none;
-}
-
-.footer__mainLink .footer__link:before {
-    content: "";
-    height: 16px;
-    width: 1px;
-    left: 0;
-    position: absolute;
-    background-color: white;
-    top: 50%;
-    transform: translatey(-50%);
-}
-
-.footer__bottom {
-    padding: 40px 0;
-    display: flex;
-    justify-content: space-between;
-}
-
-.footer__copy {
-    padding-top: 15px;
-    font-size: 14px;
-    color: white;
-}
-
-.footer__socials {
-    text-align: right;
-    padding-bottom: 25px;
-    display: flex;
-    text-decoration: none;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.footer__socials a {
-    margin-left: 25px;
-}
-
-.footer__socials {
-    padding-bottom: 25px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
- .logos{
-    width: 30px;
-    height: 30px;
- }
 #sideMenu {
     display: none; /*cambia a flex quando si clicca il bottone Menu*/
     flex-direction: column;
@@ -323,3 +269,74 @@ i bottoni nel menu di navigazione.*/
 #langButton > div > a:hover {
     background-color: rgb(204,219,239);
 }
+
+footer {
+    background-color: #3685ec;
+    min-height: 267px;
+}
+
+.footer__mainLink {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 37px;
+}
+
+.footer__mainLink .footer__link {
+    font-size: 18px;
+    line-height: 24px;
+    color: white;
+    margin: 10px 0;
+    text-align: center;
+    padding: 0 70px;
+    position: relative;
+    text-decoration: none;
+}
+
+.footer__mainLink .footer__link:before {
+    content: "";
+    height: 16px;
+    width: 1px;
+    left: 0;
+    position: absolute;
+    background-color: white;
+    top: 50%;
+    transform: translatey(-50%);
+}
+
+.footer__bottom {
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer__copy {
+    padding-top: 15px;
+    font-size: 14px;
+    color: white;
+}
+
+.footer__socials {
+    text-align: right;
+    padding-bottom: 25px;
+    display: flex;
+    text-decoration: none;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer__socials a {
+    margin-left: 25px;
+}
+
+.footer__socials {
+    padding-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+ .logos{
+    width: 30px;
+    height: 30px;
+ }
