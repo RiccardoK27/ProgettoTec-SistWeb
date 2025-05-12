@@ -1,20 +1,66 @@
-.navigationMenu {
+#blueBackground {
+    position: absolute;
+    height: 100px;
+    top:0px;
+    left:0px;
+    right:0px;
+
+    background-color: #004aad;
+    z-index:-2;
+}
+
+#whiteBackground {
+    position: absolute;
+    height: 100px;
+    width: 241px;
+    top:0px;
+    left:0px;
+
+    background-color: #ffffff;
+    z-index:-1;
+}
+
+#navigationBar {
     display: flex;
     flex-direction: row;
-    flex-wrap: flex;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
     align-content: center;
     background-color: #004aad;
 
-    position: fixed;
-    height: 100px;
-    top: 0px;
+    position: absolute;
+    top: 10px;
+    /*Queste due valori sopra verranno cambiati da Javascript all'evento onscroll.*/
+    right: 0px;
     left: 0px;
-    Right: 0px;
+    height: 79px;
 }
 
-.navigationOptions { /*I need to work on what happens when the page shrinks, i.e. when you zoom in.*/
+.testo-più-grande {
+    font-weight:bolder;
+    font-size:36px;
+}
+
+#sideMenuButton {
+    display:none;
+    /*Questo valore sopra viene cambiato quando la larghezza dello schermo è inferiore a 750px.*/
+}
+
+#sideMenuButton, #loginButton {
+    color:#004aad;
+    background-color: white;
+    font-size: 24px;
+    text-align: center;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    text-decoration: none;
+}
+
+#sideMenuButton:hover, #loginButton:hover {
+    background-color: rgba(255,255,255,0.80);
+}
+
+#navigationBarOptions {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -22,31 +68,32 @@
     align-items: center;
     align-content: center;
 
-    position:fixed;
-    top: 0px;
-    left: 30%;
-    right: 25%;
+    flex-basis: 50%; /*Specifies initial width relative to its flex parent, namely navigationMenu.*/
 }
 
-.navigationOptions > a {
+#navigationBarOptions > div {
+    text-align: center;
+    white-space: nowrap;
+    flex-basis: 50%;
+}
+
+#navigationBarOptions > div a, #sideMenu > div a {
     color: white;
     font-size: 28px;
     text-align: center;
-    line-height: 100px; /*Is this the best way to center the text?*/
     font-family: Georgia, Times, 'Times New Roman', serif;
-
-    height: 100px;
-    width: 33.3%;
-
-}
-
-.navigationOptions > a:link, .navigationOptions > a:visited,
-.navigationOptions > a:hover, .navigationOptions > a:active {
     text-decoration: none;
 }
 
-.navigationOptions > a:hover {
-    text-decoration: underline;
+#translucentBackground {
+    display:none;
+    background-color: rgba(255,255,255,0.7);
+    position:fixed;
+    top:0px;
+    left:0px;
+    right:0px;
+    bottom:0px;
+    z-index: 1;
 }
 
 footer {
@@ -119,3 +166,160 @@ footer {
     width: 30px;
     height: 30px;
  }
+#sideMenu {
+    display: none; /*cambia a flex quando si clicca il bottone Menu*/
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    align-content: center;
+
+    position:fixed;
+    top:0px;
+    bottom:0px;
+    left:0px;
+    width:200px;
+    padding:20px;
+    background-color: #004aad;
+    z-index: 2;
+}
+
+#sideMenu > div {
+    text-align: center;
+    flex-basis: 50%;
+}
+
+#sideMenu > button {
+    font-size:48px;
+    font-weight:bolder;
+    color:black;
+    background-color: rgba(0,0,0,0);
+    border: none;
+}
+
+@media only screen and (max-width: 750px) {
+    #navigationBarOptions {
+        display: none;
+    }
+    #sideMenuButton {
+        display: initial;
+    }
+    #whiteBackground {
+        width:150px;
+    }
+}
+
+/*Qui creo il sottolineamento animato sotto i bottoni nel menu di navigazione. Le variabili CSS
+larghezza, sinistra & sotto vengono cambiate dinamicamente da Javascript.*/
+
+.ChiSiamo_btn:link, .ChiSiamo_btn:visited, .ChiSiamo_btn:hover, .ChiSiamo_btn:active, 
+.Personal_btn:link, .Personal_btn:visited, .Personal_btn:hover, .Personal_btn:active,
+.Aziende_btn:link, .Aziende_btn:visited, .Aziende_btn:hover, .Aziende_btn:active  {
+    text-decoration: none;
+}
+
+.ChiSiamo_btn, .Personal_btn, .Aziende_btn {
+    --larghezza1: "";
+    --sinistra1: "";
+    --sotto1: "";
+    --larghezza2: "";
+    --sinistra2: "";
+    --sotto2: "";
+    --larghezza3: "";
+    --sinistra3: "";
+    --sotto3: "";
+}
+
+.ChiSiamo_btn::after, .Personal_btn::after, .Aziende_btn::after {
+    content:"";
+    height: 2px;
+    background-color: white;
+    position:fixed;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.4s;
+}
+
+.ChiSiamo_btn::after {
+    width: var(--larghezza1);
+    left: var(--sinistra1);
+    top: var(--sotto1);
+}
+
+.ChiSiamo_btn:hover::after {
+    transform: scaleX(1);
+}
+
+.Personal_btn::after {
+    width: var(--larghezza2);
+    left: var(--sinistra2);
+    top: var(--sotto2);
+}
+
+.Personal_btn:hover::after {
+    transform: scaleX(1);
+}
+
+.Aziende_btn::after {
+    width: var(--larghezza3);
+    left: var(--sinistra3);
+    top: var(--sotto3);
+}
+
+.Aziende_btn:hover::after {
+    transform: scaleX(1);
+}
+
+/*Qui finisce il codice che tratta il sottolineamento animato sotto
+i bottoni nel menu di navigazione.*/
+
+#greyBar {
+    background-color: rgb(140,140,140);
+    height:5px;
+    position:absolute;
+    left:0px;
+    right:0px;
+    top:100px;
+}
+
+#langButton {
+    background-color:white;
+    position:absolute;
+    left:20px;
+    top:100px;
+
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    text-decoration: none;
+}
+
+#langButton > button {
+    background-color:  rgb(140,140,140);
+    color: black;
+    border:none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+#langButton > button:hover {
+    background-color: rgb(120,120,120);
+}
+
+.border-bottom-radius {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}/*Questa classe viene aggiunta (o rimossa) a langButton > button quando esso viene cliccato.*/
+
+#langButton > div {
+    display:none;
+    line-height: 200%;
+    border:1px solid black;
+}
+
+#langButton > div > a {
+    display:block;
+    text-decoration: none;
+    color:#004aad;
+}
+
+#langButton > div > a:hover {
+    background-color: rgb(204,219,239);
+}

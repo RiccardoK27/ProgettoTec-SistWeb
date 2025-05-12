@@ -1,27 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <meta name="description" content="Banca Marco Polo Personal">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo Personal, BMP Personal">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Banca Marco Polo</title>
-    <link rel="stylesheet" href="Stili.css" type="text/css">
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
     <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript.js"></script>
 </head>
 <body>
-    <div class="navigationMenu">
-        <a href="HomePage.html">
-            <img src="BMPLogo.png" alt="Logo Banca Marco Polo">
+    <div id="blueBackground"></div> <!--Questo div sta sopra, dietro la barra di navigazione.-->
+    <div id="whiteBackground"></div> <!--Questo div sta sempre dietro il logo.-->
+
+    <div id="navigationBar">
+        <button id="sideMenuButton" class="btn btn-link" onclick="showSideMenu()">Menu</button>
+        <!--Questo bottone sopra è nascosta se la larghezza dello schermo è superiore a 750px.-->
+        <a id="logo" href="HomePage.html">
+            <picture>
+                <source srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+            </picture>
         </a>
-        <div class="navigationOptions">
-            <a href="ChiSiamo.html">Chi Siamo</a>
-            <a href="Personal.html" style="font-weight:bolder;font-size:36px;">Personal</a>
-            <a href="Aziende.html">Aziende</a>
+        <div id="navigationBarOptions">
+            <div> <!--Ci sono i div (genitori dei tag <a> sottostanti) perché volevo che la
+                larghezza del sottolineamento animato fosse relativa alla larghezza del
+                testo, non alla larghezza (maggiore) dei figli flex di navigationBarOptions-->
+
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <!--Ho aggiunto questo span perché, quando il viewport si rimpicciolisce,
+                voglio che ci sia un po' di spazio tra i bottoni.-->
+
+                <a href="ChiSiamo.html" class="ChiSiamo_btn">
+                    Chi Siamo
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Personal.html" class="Personal_btn testo-più-grande">
+                    Personal
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Aziende.html" class="Aziende_btn">
+                    Aziende
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
         </div>
-        <div>Login and Register</div>
+        <a id="loginButton" href="#" class="btn btn-link">Login</a>
     </div>
 
-    <div style="height: 100px;"></div>
+    <div id="translucentBackground"></div>
+    <div id="sideMenu">
+        <button onclick="collapseSideMenu()">
+            <span style="visibility:hidden">------</span>
+            &gt
+            <div style="visibility:hidden">-</div>
+        </button>
+        <div>
+            <a href="ChiSiamo.html" class="ChiSiamo_btn">
+                Chi Siamo
+            </a>
+        </div>
+        <div>
+            <a href="Personal.html" class="Personal_btn testo-più-grande">
+                Personal
+            </a>
+        </div>
+        <div>
+            <a href="Aziende.html" class="Aziende_btn">
+                Aziende
+            </a>
+        </div>
+    </div>
+
+    <div id="greyBar"></div>
+
+    <div id="langButton">
+    <button class="btn btn-primary" onclick="mostraLingue()">Cambia Lingua:</button>
+    <div>
+        <a href="#">Italiano</a>
+        <a href="#">English (UK)</a>
+    </div>
+    </div>
+
+    <div style="height:135px"></div>
+
+    <p>1texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>    
+    <p>2texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>3texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>4texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>5texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>6texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>7texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>8texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>9texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>0texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextte<br>xttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextte<br>xttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextte<br>xttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttexttex<br>ttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttext<br>texttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttextt<br>exttexttexttexttexttexttexttext</p>
+    <p>texttexttexttexttexttexttexttex<br>ttexttexttexttexttexttexttext</p>
+
     <footer>
         <div class="footer__wrap container">
             <div class="footer__upper">
