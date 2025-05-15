@@ -336,7 +336,14 @@ footer {
     flex-wrap: wrap;
 }
 
- .logos{
+.logos{
     width: 30px;
     height: 30px;
  }
+
+.text_container{
+    text-align: justify;
+    margin-top: 50px;
+    margin-left: 200px;
+    margin-right: 200px;
+}
