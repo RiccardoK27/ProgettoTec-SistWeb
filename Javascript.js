@@ -57,7 +57,7 @@ function mostraLingue() {
     const langDiv = document.getElementById("langButton");
 
     const langButton = langDiv.children[0];
-    langButton.classList.toggle("border-bottom-radius");
+    langButton.classList.toggle("no-border-bottom-radius");
 
     const languagesMenu = langDiv.children[1];
     const display = getComputedStyle(languagesMenu).display;

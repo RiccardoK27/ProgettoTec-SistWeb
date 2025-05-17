@@ -21,9 +21,10 @@
     <div id="navigationBar">
         <button id="sideMenuButton" class="btn btn-link" onclick="showSideMenu()">Menu</button>
         <!--Questo bottone sopra è nascosta se la larghezza dello schermo è superiore a 750px.-->
-        <a id="logo" href="HomePage.html">
+        <a href="HomePage.html">
             <picture>
-                <source srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <source id="logo" srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <!--Note to self: please keep the id="logo" above. It's used in JS.-->
                 <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
             </picture>
         </a>
@@ -57,8 +58,8 @@
             </div>
         </div>
         <div id="login_and_registration">
-            <a id="loginButton" href="#" class="btn btn-link">Login</a>
-            <a id="registrationButton" href="#" class="btn btn-link">Registrati</a>
+            <a id="loginButton" href="Login.html" class="btn btn-link">Login</a>
+            <a id="registrationButton" href="Registrazione.html" class="btn btn-link">Registrati</a>
         </div>
     </div>
 
@@ -89,7 +90,7 @@
     <div id="greyBar"></div>
 
     <div id="langButton">
-    <button class="btn btn-primary" onclick="mostraLingue()">Cambia Lingua:</button>
+    <button class="btn btn-primary no-border-top-radius" onclick="mostraLingue()">Cambia Lingua:</button>
     <div>
         <a href="#">Italiano</a>
         <a href="#">English (UK)</a>

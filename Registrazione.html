@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo Registrazione Page, BMP Registrazione Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript__registrazione.js"></script>
+</head>
+<body>
+    <div id="blueBackground__loginAndReg">
+        <div id="whiteBackground__loginAndReg">
+            <a href="HomePage.html">
+                <picture>
+                    <source srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                    <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+                </picture>
+            </a>
+        </div>
+    </div>
+    
+    <div id="greyBar__loginAndReg"></div>
+
+    <div id="langButton" style="top:20px;left:33.33%;z-index:1;">
+        <button class="btn btn-primary no-border-left-radius" onclick="mostraLingue()">
+            Cambia Lingua:
+        </button>
+        <div>
+            <a href="#">Italiano</a>
+            <a href="#">English (UK)</a>
+        </div>
+    </div>
+
+    <div id="mainPage__reg">
+        <br><br>
+        <h2>Registrazione</h2><br><br>
+        <p>Siete già un nostro cliente? <a href="Login.html">Fate Login qui</a></p><hr>
+        <form action="gestisci_Registrazione.php" accept-charset="UTF-8" method="post" target="_self">
+            <!-- 1. Informazioni Anagrafiche -->
+            <fieldset>
+                <legend>Informazioni Anagrafiche</legend>
+
+                <label for="Nome_cliente">Nome:</label>
+                <input id="Nome_cliente" type="text" name="nome" required>
+
+                <label for="Cognome_cliente">Cognome:</label>
+                <input id="Cognome_cliente" type="text" name="cognome" required>
+
+                <label for="DOB_cliente">Data di nascita:</label>
+                <input id="DOB_cliente" type="date" name="data_nascita" required>
+
+                <label for="POB_cliente">Luogo di nascita:</label>
+                <input id="POB_cliente" type="text" name="luogo_nascita" required>
+
+                <label for="CF_cliente">Codice fiscale:</label>
+                <input id="CF_cliente" type="text" name="codice_fiscale" required>
+
+                <label for="Genere_cliente">Genere:</label>
+                <select id="Genere_cliente" name="genere">
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="maschio">Maschio</option>
+                    <option value="femmina">Femmina</option>
+                    <option value="non_binario">Non binario</option>
+                    <option value="altro">Altro</option>
+                    <option value="preferisco_non_dirlo">Preferisco non dirlo</option>
+                </select>
+
+                <label for="Nazion_cliente">Nazionalità:</label>
+                <input id="Nazion_cliente" type="text" name="nazionalita" required>
+
+                <label for="Cittadinanza_cliente">Cittadinanza:</label>
+                <input id="Cittadinanza_cliente" type="text" name="cittadinanza" required>
+
+            </fieldset><hr>
+
+            <!-- 2. Contatti -->
+            <fieldset>
+                <legend>Contatti</legend>
+
+                <label for="Residenza_cliente">Indirizzo di residenza:</label>
+                <input id="Residenza_cliente" type="text" name="residenza" required>
+
+                <label for="CAP_cliente">CAP:</label>
+                <input id="CAP_cliente" type="text" name="cap" required pattern="[0-9]{5}">
+
+                <label for="Città_cliente">Città:</label>
+                <input id="Città_cliente" type="text" name="citta" required>
+
+                <label for="Provincia_cliente">Provincia:</label>
+                <input id="Provincia_cliente" type="text" name="provincia" required>
+
+                <label for="Stato_cliente">Stato:</label>
+                <input id="Stato_cliente" type="text" name="stato" required>
+
+                <label for="Tel_cliente">Numero di telefono:</label>
+                <input id="Tel_cliente" type="tel" name="telefono" required>
+
+                <label for="Email_cliente">Email:</label>
+                <input id="Email_cliente" type="email" name="email" required>
+
+            </fieldset><hr>
+
+            <!-- 3. Documento d'identità -->
+            <fieldset>
+                <legend>Documento d'identità</legend>
+
+                <label for="TipoDoc_cliente">Tipo di documento:</label>
+                <select id="TipoDoc_cliente" name="tipo_documento" required>
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="carta_identita">Carta d'identità</option>
+                    <option value="passaporto">Passaporto</option>
+                    <option value="patente">Patente</option>
+                </select>
+
+                <label for="NumDoc_cliente">Numero documento:</label>
+                <input id="NumDoc_cliente" type="text" name="numero_documento" required>
+
+                <label for="DataRilascioDoc_cliente">Data di rilascio:</label>
+                <input id="DataRilascioDoc_cliente" type="date" name="data_rilascio" required>
+
+                <label for="DataScadDoc_cliente">Data di scadenza:</label>
+                <input id="DataScadDoc_cliente" type="date" name="data_scadenza" required>
+
+                <label for="EnteEmittenteDoc_cliente">Ente emittente:</label>
+                <input id="EnteEmittenteDoc_cliente" type="text" name="ente_emittente" required>
+
+                <label for="UploadDoc_cliente">Carica documento:</label>
+                <button class="btn btn-primary" onclick="document.getElementById('UploadDoc_cliente').click()">Scegli file</button>
+                <input id="UploadDoc_cliente" style="display:none;" type="file" name="upload_documento" accept=".pdf,.jpg,.png" required>
+
+            </fieldset><hr>
+
+            <!-- 4. Situazione Lavorativa -->
+            <fieldset>
+                <legend>Situazione lavorativa</legend>
+
+                <label for="Occupazione_cliente">Occupazione:</label>
+                <select id="Occupazione_cliente" name="occupazione" required>
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="studente">Studente</option>
+                    <option value="dipendente">Lavoratore dipendente</option>
+                    <option value="autonomo">Lavoratore autonomo</option>
+                    <option value="disoccupato">Disoccupato</option>
+                    <option value="pensionato">Pensionato</option>
+                </select>
+
+                <label for="Professione_cliente">Professione:</label>
+                <input id="Professione_cliente" type="text" name="professione">
+
+                <label for="SettLavorativo_cliente">Settore lavorativo:</label>
+                <input id="SettLavorativo_cliente" type="text" name="settore">
+
+                <label for="NomeAzienda_cliente">Nome dell'azienda:</label>
+                <input id="NomeAzienda_cliente" type="text" name="azienda">
+
+                <label for="RAL_cliente">Reddito annuo lordo:</label>
+                <select id="RAL_cliente" name="reddito_annuo" required>
+                    <option value hidden selected>Seleziona--</option>
+                    <option value="0-15000">0 - 15.000 €</option>
+                    <option value="15000-30000">15.000 - 30.000 €</option>
+                    <option value="30000-50000">30.000 - 50.000 €</option>
+                    <option value="50000+">Oltre 50.000 €</option>
+                </select>
+
+                <label for="FinalitàConto_cliente">Finalità del conto:</label>
+                <select id="FinalitàConto_cliente" name="finalita_conto">
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="stipendio">Accredito stipendio</option>
+                    <option value="risparmio">Risparmio</option>
+                    <option value="investimenti">Investimenti</option>
+                    <option value="altro">Altro</option>
+                </select>
+
+            </fieldset><hr>
+
+            <!-- 5. Consensi -->
+            <div>
+                <legend>Consensi</legend>
+
+                <input type="checkbox" name="accetta_termine" required>
+                <span>
+                    Accetto i <a href="#">termini e condizioni</a>
+                </span>
+
+                <input type="checkbox" name="accetta_privacy" required>
+                <span>
+                    Acconsento al trattamento dei miei dati personali secondo l'<a href="#">Informativa Privacy</a>
+                </span>
+
+                <input type="checkbox" name="marketing_optin">
+                <span>
+                    Acconsento a ricevere comunicazioni promozionali
+                </span>
+
+            </div><hr>
+
+            <button type="submit" class="btn btn-primary" style="border:none">Registratevi</button>
+        </form>
+        <br>
+        <p>Siete già un nostro cliente? <a href="Login.html">Fate Login qui</a></p>
+    </div>
+    
+</body>

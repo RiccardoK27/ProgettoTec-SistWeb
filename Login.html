@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo Login Page, BMP Login Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript__login.js"></script>
+</head>
+<body>
+    <div id="blueBackground__loginAndReg">
+        <div id="whiteBackground__loginAndReg">
+            <a href="HomePage.html">
+                <picture>
+                    <source srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                    <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+                </picture>
+            </a>
+        </div>
+    </div>
+    
+    <div id="greyBar__loginAndReg"></div>
+
+    <div id="langButton" style="top:20px;left:33.33%;z-index:1;">
+        <button class="btn btn-primary no-border-left-radius" onclick="mostraLingue()">
+            Cambia Lingua:
+        </button>
+        <div>
+            <a href="#">Italiano</a>
+            <a href="#">English (UK)</a>
+        </div>
+    </div>
+
+    <div id="mainPage__login">
+        <h1>Login</h1>
+        <form action="gestisci_Login.php">
+            <label for="Personal-ID">Personal ID:</label>
+            <input id="Personal-ID" type="text">
+            <label for="Password">Password:</label>
+            <input id="Password" type="password">
+            <button type="submit" class="btn btn-primary" style="border:none">Login</button>
+        </form>
+        <p>Ancora non siete un nostro cliente? <a href="Registrazione.html">Registratevi qui</a></p>
+    </div>
+    
+</body>
