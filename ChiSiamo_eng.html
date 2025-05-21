@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Chi Siamo">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo Chi Siamo, BMP Chi Siamo">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript.js"></script>
+</head>
+<body>
+    <div id="blueBackground"></div> <!--Questo div sta sopra, dietro la barra di navigazione.-->
+    <div id="whiteBackground"></div> <!--Questo div sta sempre dietro il logo.-->
+
+    <div id="navigationBar">
+        <button id="sideMenuButton" class="btn btn-link" onclick="showSideMenu()">Menu</button>
+        <!--Questo bottone sopra è nascosta se la larghezza dello schermo è superiore a 750px.-->
+        <a id="logo" href="HomePage_eng.html">
+            <picture>
+                <source srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+            </picture>
+        </a>
+        <div id="navigationBarOptions">
+            <div> <!--Ci sono i div (genitori dei tag <a> sottostanti) perché volevo che la
+                larghezza del sottolineamento animato fosse relativa alla larghezza del
+                testo, non alla larghezza (maggiore) dei figli flex di navigationBarOptions-->
+
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <!--Ho aggiunto questo span perché, quando il viewport si rimpicciolisce,
+                voglio che ci sia un po' di spazio tra i bottoni.-->
+
+                <a href="ChiSiamo_eng.html" class="ChiSiamo_btn testo-più-grande">
+                    About us
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Personal_eng.html" class="Personal_btn">
+                    Personal
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Aziende_eng.html" class="Aziende_btn">
+                    Business
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+        </div>
+        <div id="login_and_registration">
+            <a id="loginButton" href="Login.html" class="btn btn-link">Login</a>
+            <a id="registrationButton" href="Registrazione.html" class="btn btn-link">Sign in</a>
+        </div>
+    </div>
+
+    <div id="translucentBackground"></div>
+    <div id="sideMenu">
+        <button onclick="collapseSideMenu()">
+            <span style="visibility:hidden">------</span>
+            &gt
+            <div style="visibility:hidden">-</div>
+        </button>
+        <div>
+            <a href="ChiSiamo_eng.html" class="ChiSiamo_btn testo-più-grande">
+                About us
+            </a>
+        </div>
+        <div>
+            <a href="Personal_eng.html" class="Personal_btn">
+                Personal
+            </a>
+        </div>
+        <div>
+            <a href="Aziende_eng.html" class="Aziende_btn">
+                Business
+            </a>
+        </div>
+    </div>
+
+    <div id="greyBar"></div>
+
+    <div id="langButton">
+    <button class="btn btn-primary no-border-top-radius" onclick="mostraLingue()">Change Language:</button>
+    <div>
+        <a href="ChiSiamo.html">Italiano</a>
+        <a href="#">English (UK)</a>
+    </div>
+    </div>
+
+    <div style="height:135px"></div>
+
+    <img src="Chi siamo.png" width="1690" height="500">
+    <div class="text_container">
+        <p>Marco Polo is a pan-European bank with an integrated and distinctive service model, active in Italy, Germany, Austria, Central and Eastern Europe.</p> 
+
+        <p>Our Vision is clear: to be the bank that looks to the future of Europe. Our Purpose, "Empowering Communities to Progress", translates into the desire to support the communities we serve, offering concrete tools for their development. We do this by providing excellent products and services to all our stakeholders, maximizing the potential of our people and our customers throughout Europe.</p>
+
+        <p>We operate mainly in Italy, Germany, Austria and the countries of Central and Eastern Europe, where we exploit the synergies of the Group through three excellent product factories:</p>
+<ul>
+    <li>Corporate Solutions
+
+    <li>Individual Solutions
+
+    <li>Payment Solutions
+</ul>
+<p>This model allows us to always stay close to our customers, offering tailor-made solutions thanks to the strength of our network and the quality of our products.</p>
+
+<p>With approximately 15 million customers served worldwide, we are able to offer a unique experience thanks to the integration of high-level solutions, specialized skills of our strategic partners, digital innovation and advanced capabilities in data management. The customer is at the center of everything we do.</p>
+
+<p>Digitalization and commitment to ESG principles are fundamental pillars in our way of operating. These allow us to offer sustainable value to our stakeholders and to build a more responsible future for customers, communities and our people.</p>
+
+<p>Banca Marco Polo operates in all geographical areas and business sectors with a centralized strategic direction and a strong local presence. This balance between global vision and territorial expertise allows us to transform the challenges of the current context into new opportunities.</p><br>
+
+    </div>
+
+    <footer>
+        <div class="footer__wrap container">
+            <div class="footer__upper">
+                <div class="footer__mainLink">
+                    
+                        <a href="ChiSiamo_eng.html" class="footer__link">About us</a>
+                    
+                        <a href="Personal_eng.html" class="footer__link">Personal</a>
+                    
+                        <a href="Aziende_eng.html" class="footer__link">Business</a>
+                     
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <div class="footer__col">
+                    
+                        <a class="footer__logo" href="HomePage_eng.html">
+                            <img alt="Logo UniCredit footer" src="BMPLogo.png"/>
+                            
+                        </a>
+                    
+                    <div class="footer__copy">
+                        © 2003-2025 Banca Marco Polo S.p.A. - All rights reserved
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <div class="footer__socials">
+                        
+                            
+                            
+                            
+                                <a href="https://it.linkedin.com" target="_blank" aria-label="Linkedin">
+                                    <span class="icon-linkedin">
+                                        <img class="logos" src="Linkedin.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                                <a href="https://x.com/" target="_blank" aria-label="X">
+                                    <span class="icon-twitter">
+                                        <img class="logos" src="X.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+
+                            
+                            
+                                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                                    <span class="icon-instagram">
+                                        <img class="logos" src="Instagram.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                            
+                            
+                                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                                    <span class="icon-facebook">
+                                        <img class="logos" src="Facebook.png">
+                                    </span>
+                                </a>
+                            
+    
+
+                            
+                            
+                                <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+                                    <span class="icon-youtube">
+                                        <img class="logos" src="Youtube.png">
+                                    </span>
+                                </a>
+                            
+                    
+                            
+    
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
