@@ -507,6 +507,10 @@ i bottoni nel menu di navigazione.*/
             font-size: 20px;
         }
 
+        #descr_PersonalID_cliente {
+            font-size:10px;
+        }
+
         @media only screen and (max-width: 540px) {
             #mainPage__reg {
                 font-size: 14px;
@@ -534,6 +538,9 @@ i bottoni nel menu di navigazione.*/
             }
 
             @media only screen and (max-width: 480px) {
+                #mainPage__reg span {
+                    font-size: 10px;
+                }
                 #mainPage__reg > h2 {
                     font-size: 22px;
                     transform: translateY(60%);
@@ -563,6 +570,10 @@ i bottoni nel menu di navigazione.*/
 
                 #mainPage__reg > form > div > span {
                     transform:translateY(-50px)
+                }
+
+                #descr_PersonalID_cliente {
+                    font-size:8px;
                 }
             }
         }

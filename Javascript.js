@@ -69,11 +69,24 @@ function mostraLingue() {
 
 };
 
+// Function to get the value of a query string parameter by name
+function getQueryParameter(name) {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(name);
+}
+
 /* Se non erro, il codice nella seguente funzione callback viene eseguito solo _dopo_
 che sono state caricate tutte le risorse HTML, CSS & Javascript (se non specificato
 altrimenti).*/
 
 window.onload = function() {
+
+// Check if the "success" parameter is in the query string
+    if (getQueryParameter("success") === "true") {
+        const nome = getQueryParameter("nome");
+        const cognome = getQueryParameter("cognome");
+        alert("Registrazione avvenuta con successo per "+nome+" "+cognome+"!");
+    }
 
     if (window.innerWidth <= 750) {
 
