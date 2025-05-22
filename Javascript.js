@@ -69,7 +69,8 @@ function mostraLingue() {
 
 };
 
-// Function to get the value of a query string parameter by name
+// Function to get the value of a query string parameter by name.
+// Used to alert the successful registration of user.
 function getQueryParameter(name) {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(name);
@@ -81,11 +82,24 @@ altrimenti).*/
 
 window.onload = function() {
 
-// Check if the "success" parameter is in the query string
+// Check if the "success" parameter is in the query string; welcomes register user with alert.
     if (getQueryParameter("success") === "true") {
         const nome = getQueryParameter("nome");
         const cognome = getQueryParameter("cognome");
         alert("Registrazione avvenuta con successo per "+nome+" "+cognome+"!");
+    }
+
+    if (document.querySelectorAll('img[src="Homepage.png"]').length > 0) {
+    document.querySelector('img[src="Homepage.png"]').width = document.documentElement.clientWidth;
+    }
+    if (document.querySelectorAll('img[src="Bancomat.png"]').length > 0) {
+    document.querySelector('img[src="Bancomat.png"]').width = document.documentElement.clientWidth;
+    }
+    if (document.querySelectorAll('img[src="Chi siamo.png"]').length > 0) {
+    document.querySelector('img[src="Chi siamo.png"]').width = document.documentElement.clientWidth;
+    }
+    if (document.querySelectorAll('img[src="Banner azienda.png"]').length > 0) {
+    document.querySelector('img[src="Banner azienda.png"]').width = document.documentElement.clientWidth;
     }
 
     if (window.innerWidth <= 750) {
@@ -291,6 +305,19 @@ window.onscroll = function() {
 /*Il seguente codice viene parsato appena il viewport cambia dimensioni.*/
 
 window.onresize = function() {
+
+    if (document.querySelectorAll('img[src="Homepage.png"]').length > 0) {
+    document.querySelector('img[src="Homepage.png"]').width = document.documentElement.clientWidth;
+    }
+    if (document.querySelectorAll('img[src="Bancomat.png"]').length > 0) {
+    document.querySelector('img[src="Bancomat.png"]').width = document.documentElement.clientWidth;
+    }
+    if (document.querySelectorAll('img[src="Chi siamo.png"]').length > 0) {
+    document.querySelector('img[src="Chi siamo.png"]').width = document.documentElement.clientWidth;
+    }
+    if (document.querySelectorAll('img[src="Banner azienda.png"]').length > 0) {
+    document.querySelector('img[src="Banner azienda.png"]').width = document.documentElement.clientWidth;
+    }
 
     if (window.innerWidth <= 750) {
 
