@@ -112,6 +112,9 @@
 }
 
 #login_and_registration {
+    /*Questo id si riferisce ai bottoni "Login" e "Registrati" in alto a destra nelle pagine
+    HomePage.html, ChiSiamo.html, Personal.html, Aziende.html, Termini_e_condizioni.html
+    e Privacy_policy.html*/
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -281,26 +284,6 @@ i bottoni nel menu di navigazione.*/
     background-color: rgb(120,120,120);
 }
 
-.no-border-top-radius {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-}
-
-.no-border-bottom-radius {
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
-}/*Questa classe viene aggiunta (o rimossa) a langButton > button quando esso viene cliccato.*/
-
-.no-border-right-radius {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.no-border-left-radius {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-}
-
 #langButton > div {
     background-color:white;
     display:none;
@@ -317,6 +300,29 @@ i bottoni nel menu di navigazione.*/
 #langButton > div > a:hover {
     background-color: rgb(204,219,239);
 }
+
+.no-border-top-radius {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.no-border-bottom-radius {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}/*Questa classe viene aggiunta (o rimossa) a langButton > button quando esso viene cliccato 
+nelle pagine che _non_ siano di Login e Registrazione.*/
+
+.no-border-right-radius {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}/*Questa classe viene aggiunta (o rimossa) a langButton > button quando il viewport è inferiore a 750px 
+nelle pagine che di Login e Registrazione.*/
+
+.no-border-left-radius {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}/*Questa classe viene aggiunta (o rimossa) a langButton > button quando il viewport è superiore a 750px
+nelle pagine di Login e Registrazione.*/
 
 #mainPage__login, #mainPage__reg {
     position: absolute;

@@ -369,12 +369,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         alert("Errore durante l'upload del file.");
     }
 
-    // Check file size
     if ($file["size"] > $maxFileSize) {
         alert("Il file è troppo grande. Massimo 5MB.");
     }
 
-    // Check MIME type
     $finfo = finfo_open(FILEINFO_MIME_TYPE);
     $mimeType = finfo_file($finfo, $file["tmp_name"]);
     finfo_close($finfo);
@@ -383,24 +381,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         alert("Tipo di file non supportato. Solo PDF, JPG e PNG.");
     }
 
-    // Sanitize and rename the file
     $originalName = basename($file["name"]);
     $extension = pathinfo($originalName, PATHINFO_EXTENSION);
     $uniqueName = uniqid("doc_", true) . "." . $extension;
     $targetPath = $uploadDir . $uniqueName;
 
-    // Ensure upload directory exists
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0755, true);
     }
 
-    // Move the file
     if (!move_uploaded_file($file["tmp_name"], $targetPath)) {
         alert("Errore nel salvataggio del file sul server.");
     }
 
 
-    //Connessione al database
     $conn = new mysqli('localhost', 'root', '', 'user_registration');
 
     if ($conn->connect_error) {

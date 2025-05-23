@@ -24,7 +24,8 @@ window.onload = function() {
 
     if (window.innerWidth < 480) {
 
-        /*const textInput = document.getElementById("Personal-ID");
+        /*NON SERVONO PIÙ, ma gli teniamo in caso:
+        const textInput = document.getElementById("Personal-ID");
         const textInput2 = document.getElementById("Password");
         textInput.style.width = "179px";
         textInput2.style.width = "179px";*/

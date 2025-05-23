@@ -57,30 +57,24 @@ function alert($msg) {
     exit;
 }
 
-// Create database connection
 $conn = new mysqli('localhost', 'root', '', 'user_registration');
 
-// Check for connection error
 if ($conn->connect_error) {
     die("The connection failed. Error: " . $conn->connect_error);
 }
 
-// Get POST data
 $personal_id = $_POST['PersonalID_cliente'];
 $password = $_POST['Password_cliente'];
 
-// Prepare statement to prevent SQL injection
 $stmt = $conn->prepare("SELECT Password_cliente, Nome_cliente, Cognome_cliente FROM users WHERE PersonalID_cliente = ?");
 $stmt->bind_param("s", $personal_id);
 $stmt->execute();
 $stmt->store_result();
 
-// Check if user exists
 if ($stmt->num_rows > 0) {
     $stmt->bind_result($hashed_password, $nome_cliente, $cognome_cliente);
     $stmt->fetch();
 
-    // Verify password
     if (password_verify($password, $hashed_password)) {
         
         $nome_encoded = urlencode($nome_cliente);
@@ -95,7 +89,6 @@ if ($stmt->num_rows > 0) {
     alert("Incorrect / inexistent Personal ID");
 }
 
-// Clean up
 $stmt->close();
 $conn->close();
 ?>

@@ -94,6 +94,7 @@ window.onload = function() {
     alert("Login avvenuto con successo per "+nome+" "+cognome+"!");
     }
 
+    //Imposta la giusta larghezza per le immagini in questione.
     if (document.querySelectorAll('img[src="Homepage.png"]').length > 0) {
     document.querySelector('img[src="Homepage.png"]').width = document.documentElement.clientWidth;
     }
