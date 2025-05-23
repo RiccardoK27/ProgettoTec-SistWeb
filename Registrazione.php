@@ -187,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $conn = new mysqli('localhost', 'root', '', 'user_registration');
 
     if ($conn->connect_error) {
-        die("Connection failed: ".$conn->connect_error);
+        alert("Connection failed: ".$conn->connect_error);
     }
 
     $postdata = [];
@@ -222,6 +222,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         alert("C'è stato un errore: " . $stmt->error);
     }
 }
+$stmt->close();
+$conn->close();
 
 ?>
 
