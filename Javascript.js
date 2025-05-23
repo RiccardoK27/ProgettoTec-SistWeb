@@ -88,6 +88,11 @@ window.onload = function() {
         const cognome = getQueryParameter("cognome");
         alert("Registrazione avvenuta con successo per "+nome+" "+cognome+"!");
     }
+    if (getQueryParameter("success") === "truee") {
+    const nome = getQueryParameter("nome");
+    const cognome = getQueryParameter("cognome");
+    alert("Login avvenuto con successo per "+nome+" "+cognome+"!");
+    }
 
     if (document.querySelectorAll('img[src="Homepage.png"]').length > 0) {
     document.querySelector('img[src="Homepage.png"]').width = document.documentElement.clientWidth;

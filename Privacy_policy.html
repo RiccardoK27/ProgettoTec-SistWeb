@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo Home Page, BMP Home Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript.js"></script>
+</head>
+<body>
+    <div id="blueBackground"></div> <!--Questo div sta sopra, dietro la barra di navigazione.-->
+    <div id="whiteBackground"></div> <!--Questo div sta sempre dietro il logo.-->
+
+    <div id="navigationBar">
+        <button id="sideMenuButton" class="btn btn-link" onclick="showSideMenu()">Menu</button>
+        <!--Questo bottone sopra è nascosta se la larghezza dello schermo è superiore a 750px.-->
+        <a href="HomePage.html">
+            <picture>
+                <source id="logo" srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <!--Note to self: please keep the id="logo" above. It's used in JS.-->
+                <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+            </picture>
+        </a>
+        <div id="navigationBarOptions">
+            <div> <!--Ci sono i div (genitori dei tag <a> sottostanti) perché volevo che la
+                larghezza del sottolineamento animato fosse relativa alla larghezza del
+                testo, non alla larghezza (maggiore) dei figli flex di navigationBarOptions-->
+
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <!--Ho aggiunto questo span perché, quando il viewport si rimpicciolisce,
+                voglio che ci sia un po' di spazio tra i bottoni.-->
+
+                <a href="ChiSiamo.html" class="ChiSiamo_btn">
+                    Chi Siamo
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Personal.html" class="Personal_btn">
+                    Personal
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Aziende.html" class="Aziende_btn">
+                    Aziende
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+        </div>
+        <div id="login_and_registration">
+            <a id="loginButton" href="Login.html" class="btn btn-link">Login</a>
+            <a id="registrationButton" href="Registrazione.html" class="btn btn-link">Registrati</a>
+        </div>
+    </div>
+
+    <div id="translucentBackground" onclick="collapseSideMenu()"></div>
+    <div id="sideMenu">
+        <button onclick="collapseSideMenu()">
+            <span style="visibility:hidden">------</span>
+            &gt
+            <div style="visibility:hidden">-</div>
+        </button>
+        <div>
+            <a href="ChiSiamo.html" class="ChiSiamo_btn">
+                Chi Siamo
+            </a>
+        </div>
+        <div>
+            <a href="Personal.html" class="Personal_btn">
+                Personal
+            </a>
+        </div>
+        <div>
+            <a href="Aziende.html" class="Aziende_btn">
+                Aziende
+            </a>
+        </div>
+    </div>
+
+    <div id="greyBar"></div>
+
+    <div id="langButton">
+    <button class="btn btn-primary no-border-top-radius" onclick="mostraLingue()">Cambia Lingua:</button>
+    <div>
+        <a href="#">Italiano</a>
+        <a href="Privacy_policy_eng.html">English (UK)</a>
+    </div>
+    </div>
+
+    <div style="height: 105px;"></div>
+
+    <img src="Homepage.png" width="1690">
+
+    <div class="text_container">
+        <h1 style="text-align: center;">Informativa sulla Privacy</h1><br>
+
+<p>Presso Banca Marco Polo, la tua privacy è una priorità assoluta. La presente Informativa sulla Privacy spiega come raccogliamo, utilizziamo, divulghiamo e proteggiamo le tue informazioni quando visiti il nostro sito web e utilizzi i nostri servizi. Ti invitiamo a leggere attentamente questa informativa. Se non sei d'accordo con i termini, ti preghiamo di non accedere al sito.</p>
+
+<h3>1. Informazioni che Raccogliamo</h3>
+
+<p>Raccogliamo informazioni personali che ci fornisci volontariamente quando ti registri sul sito, utilizzi i nostri servizi di banking online o interagisci con noi in altro modo. Queste informazioni possono includere:</p>
+
+<ul>
+  <li>Nome e cognome</li>
+  <li>Indirizzo email</li>
+  <li>Numero di telefono</li>
+  <li>Indirizzo postale</li>
+  <li>Data di nascita</li>
+  <li>Numeri di identificazione rilasciati dal governo</li>
+  <li>Informazioni finanziarie e di pagamento</li>
+  <li>Credenziali di accesso e domande di sicurezza</li>
+</ul>
+
+<h3>2. Come Utilizziamo le Tue Informazioni</h3>
+
+<p>Utilizziamo le tue informazioni personali per:</p>
+
+<ul>
+  <li>Fornire, gestire e mantenere i nostri servizi</li>
+  <li>Migliorare, personalizzare ed espandere il nostro sito web</li>
+  <li>Comprendere e analizzare come utilizzi il nostro sito</li>
+  <li>Elaborare le tue transazioni e gestire i tuoi conti</li>
+  <li>Comunicare con te, anche per il servizio clienti e aggiornamenti</li>
+  <li>Inviarti messaggi promozionali e di marketing, se hai dato il consenso</li>
+  <li>Prevenire transazioni fraudolente e garantire la sicurezza</li>
+  <li>Rispettare gli obblighi legali</li>
+</ul>
+
+<h3>3. Condivisione delle Informazioni</h3>
+
+<p>Non vendiamo le tue informazioni personali. Possiamo condividere le tue informazioni con:</p>
+
+<ul>
+  <li>Fornitori di servizi fidati che operano per nostro conto</li>
+  <li>Autorità regolatorie e legali, se richiesto dalla legge</li>
+  <li>Terze parti in caso di fusione, vendita o acquisizione della nostra azienda</li>
+</ul>
+
+<h3>4. Sicurezza dei Dati</h3>
+
+<p>Adottiamo misure tecniche e organizzative appropriate per proteggere i tuoi dati personali. Ciò include crittografia, firewall, server sicuri e controlli di accesso. Tuttavia, nessun sistema è completamente sicuro e non possiamo garantire la sicurezza assoluta.</p>
+
+<h3>5. I Tuoi Diritti alla Privacy</h3>
+
+<p>A seconda della tua giurisdizione, potresti avere i seguenti diritti:</p>
+
+<ul>
+  <li>Diritto di accesso ai dati personali che conserviamo su di te</li>
+  <li>Diritto di richiedere la correzione o la cancellazione dei tuoi dati</li>
+  <li>Diritto di opporti o limitare determinati trattamenti</li>
+  <li>Diritto di revocare il consenso in qualsiasi momento</li>
+  <li>Diritto alla portabilità dei dati</li>
+</ul>
+
+<p>Per esercitare tali diritti, ti invitiamo a contattarci utilizzando le informazioni riportate di seguito.</p>
+
+<h3>6. Cookie e Tecnologie di Tracciamento</h3>
+
+<p>Utilizziamo cookie e tecnologie simili per migliorare la tua esperienza di navigazione, analizzare il traffico del sito e offrire contenuti personalizzati. Puoi gestire le preferenze sui cookie nelle impostazioni del tuo browser.</p>
+
+<h3>7. Link a Terze Parti</h3>
+
+<p>Il nostro sito web può contenere link ad altri siti. Non siamo responsabili delle pratiche sulla privacy o dei contenuti di siti web di terze parti.</p>
+
+<h3>8. Privacy dei Minori</h3>
+
+<p>I nostri servizi non sono destinati a individui di età inferiore ai 18 anni. Non raccogliamo consapevolmente informazioni personali da minori senza il consenso dei genitori.</p>
+
+<h3>9. Modifiche a Questa Informativa</h3>
+
+<p>Possiamo aggiornare periodicamente questa Informativa sulla Privacy. In caso di modifiche significative, ti informeremo pubblicando la nuova versione sul nostro sito con la nuova data di efficacia.</p>
+
+<h3>10. Contattaci</h3>
+
+<p>Se hai domande o dubbi riguardo a questa Informativa sulla Privacy o alle nostre pratiche sui dati, ti preghiamo di contattarci a:</p>
+
+<p>Banca Marco Polo<br>
+Email: privacy@bancamarcopolo.com<br>
+Telefono: +39 347 747 2533<br>
+Indirizzo: Via dello Scalo di S. Lorenzo, 10</p>
+
+    </div>
+
+        <footer>
+        <div class="footer__wrap container">
+            <div class="footer__upper">
+                <div class="footer__mainLink">
+                    
+                        <a href="ChiSiamo.html" class="footer__link">Chi Siamo</a>
+                    
+                        <a href="Personal.html" class="footer__link">Personal</a>
+                    
+                        <a href="Aziende.html" class="footer__link">Aziende</a>
+                     
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <div class="footer__col">
+                    
+                        <a class="footer__logo" href="HomePage.html">
+                            <img alt="Logo UniCredit footer" src="BMPLogo.png"/>
+                            
+                        </a>
+                    
+                    <div class="footer__copy">
+                        © 2003-2025 Banca Marco Polo S.p.A. - Tutti i diritti riservati 
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <div class="footer__socials">
+                        
+                            
+                            
+                            
+                                <a href="https://it.linkedin.com" target="_blank" aria-label="Linkedin">
+                                    <span class="icon-linkedin">
+                                        <img class="logos" src="Linkedin.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                                <a href="https://x.com/" target="_blank" aria-label="X">
+                                    <span class="icon-twitter">
+                                        <img class="logos" src="X.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+
+                            
+                            
+                                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                                    <span class="icon-instagram">
+                                        <img class="logos" src="Instagram.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                            
+                            
+                                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                                    <span class="icon-facebook">
+                                        <img class="logos" src="Facebook.png">
+                                    </span>
+                                </a>
+                            
+    
+
+                            
+                            
+                                <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+                                    <span class="icon-youtube">
+                                        <img class="logos" src="Youtube.png">
+                                    </span>
+                                </a>
+                            
+                    
+                            
+    
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

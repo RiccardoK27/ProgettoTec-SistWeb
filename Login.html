@@ -34,20 +34,20 @@
         </button>
         <div>
             <a href="#">Italiano</a>
-            <a href="#">English (UK)</a>
+            <a href="Login_eng.html">English (UK)</a>
         </div>
     </div>
 
     <div id="mainPage__login">
         <h1>Login</h1>
-        <form action="gestisci_Login.php">
-            <label for="Personal-ID">Personal ID:</label>
-            <input id="Personal-ID" type="text">
-            <label for="Password">Password:</label>
-            <input id="Password" type="password">
+        <form action="Login.php" method="post" accept-charset="UTF-8" target="_self">
+            <label for="PersonalID_cliente">Personal ID:</label>
+            <input id="PersonalID_cliente" name="PersonalID_cliente" type="text" required>
+            <label for="Password_cliente">Password:</label>
+            <input id="Password_cliente" name="Password_cliente" type="password" required>
             <button type="submit" class="btn btn-primary" style="border:none">Login</button>
         </form>
-        <p>Ancora non siete un nostro cliente? <a href="Registrazione.html">Registratevi qui</a></p>
+        <p>Non sei ancora un nostro cliente? <a href="Registrazione.html">Registrati qui</a></p>
     </div>
     
 </body>

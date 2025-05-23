@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo T&Cs Page, BMP T&Cs Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript.js"></script>
+</head>
+<body>
+    <div id="blueBackground"></div> <!--Questo div sta sopra, dietro la barra di navigazione.-->
+    <div id="whiteBackground"></div> <!--Questo div sta sempre dietro il logo.-->
+
+    <div id="navigationBar">
+        <button id="sideMenuButton" class="btn btn-link" onclick="showSideMenu()">Menu</button>
+        <!--Questo bottone sopra è nascosta se la larghezza dello schermo è superiore a 750px.-->
+        <a href="HomePage_eng.html">
+            <picture>
+                <source id="logo" srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <!--Note to self: please keep the id="logo" above. It's used in JS.-->
+                <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+            </picture>
+        </a>
+        <div id="navigationBarOptions">
+            <div> <!--Ci sono i div (genitori dei tag <a> sottostanti) perché volevo che la
+                larghezza del sottolineamento animato fosse relativa alla larghezza del
+                testo, non alla larghezza (maggiore) dei figli flex di navigationBarOptions-->
+
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <!--Ho aggiunto questo span perché, quando il viewport si rimpicciolisce,
+                voglio che ci sia un po' di spazio tra i bottoni.-->
+
+                <a href="ChiSiamo_eng.html" class="ChiSiamo_btn">
+                    About us
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Personal_eng.html" class="Personal_btn">
+                    Personal
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Aziende_eng.html" class="Aziende_btn">
+                    Business
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+        </div>
+        <div id="login_and_registration">
+            <a id="loginButton" href="Login_eng.html" class="btn btn-link">Login</a>
+            <a id="registrationButton" href="Registrazione_eng.html" class="btn btn-link">Sign in</a>
+        </div>
+    </div>
+
+    <div id="translucentBackground" onclick="collapseSideMenu()"></div>
+    <div id="sideMenu">
+        <button onclick="collapseSideMenu()">
+            <span style="visibility:hidden">------</span>
+            &gt
+            <div style="visibility:hidden">-</div>
+        </button>
+        <div>
+            <a href="ChiSiamo_eng.html" class="ChiSiamo_btn">
+                About us
+            </a>
+        </div>
+        <div>
+            <a href="Personal_eng.html" class="Personal_btn">
+                Personal
+            </a>
+        </div>
+        <div>
+            <a href="Aziende_eng.html" class="Aziende_btn">
+                Business
+            </a>
+        </div>
+    </div>
+
+    <div id="greyBar"></div>
+
+    <div id="langButton">
+    <button class="btn btn-primary no-border-top-radius" onclick="mostraLingue()">Change Language:</button>
+    <div>
+        <a href="Termini_e_condizioni.html">Italiano</a>
+        <a href="#">English (UK)</a>
+    </div>
+    </div>
+
+    <div style="height: 105px;"></div>
+
+    <div class="text_container">
+        <h1 style="text-align: center;">Terms and Conditions</h1><br>
+
+    <p>Welcome to Banca Marco Polo. By accessing or using our website, products, and services, you agree to be bound by the following Terms and Conditions. Please read them carefully.</p>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By using this website, you confirm that you accept these terms of use and that you agree to comply with them. If you do not agree to these terms, you must not use our website.</p>
+
+    <h2>2. Changes to Terms</h2>
+    <p>We may update these terms from time to time without notice. You are responsible for regularly reviewing these terms. Continued use of the website constitutes your acceptance of any changes.</p>
+
+    <h2>3. Account Registration and Security</h2>
+    <p>To access certain services, you may need to register for an account. You agree to:</p>
+    <ul>
+    <li>Provide accurate and current information during registration.</li>
+    <li>Keep your account credentials secure and confidential.</li>
+    <li>Notify us immediately of any unauthorized use of your account.</li>
+    </ul>
+
+    <h2>4. Privacy</h2>
+    <p>Your privacy is important to us. Please review our <a href="">Privacy Policy</a> to understand how we collect, use, and disclose information.</p>
+
+    <h2>5. Prohibited Activities</h2>
+    <p>You agree not to use the site for any unlawful purpose or in any way that could harm the website or its users. Prohibited activities include but are not limited to:</p>
+    <ul>
+    <li>Engaging in fraudulent activity.</li>
+    <li>Uploading viruses or malicious code.</li>
+    <li>Attempting to gain unauthorized access to our systems.</li>
+    </ul>
+
+    <h2>6. Intellectual Property</h2>
+    <p>All content, logos, graphics, and software on this website are the property of Banca Marco Polo or its licensors. You may not use or reproduce any content without prior written permission.</p>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by law, Banca Marco Polo is not liable for any direct, indirect, incidental, or consequential damages resulting from your use of the website or any linked site.</p>
+
+    <h2>8. Governing Law</h2>
+    <p>These terms shall be governed by and construed in accordance with the laws of the Italian State, without regard to its conflict of law provisions.</p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions or concerns about these Terms and Conditions, please contact us at: <a href="mailto:support@bancamarcopolo.com">support@bancamarcopolo.com</a>.</p>
+
+    </div>
+
+        <footer>
+        <div class="footer__wrap container">
+            <div class="footer__upper">
+                <div class="footer__mainLink">
+                    
+                        <a href="ChiSiamo_eng.html" class="footer__link">About us</a>
+                    
+                        <a href="Personal_eng.html" class="footer__link">Personal</a>
+                    
+                        <a href="Aziende_eng.html" class="footer__link">Business</a>
+                     
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <div class="footer__col">
+                    
+                        <a class="footer__logo" href="HomePage_eng.html">
+                            <img alt="Logo UniCredit footer" src="BMPLogo.png"/>
+                            
+                        </a>
+                    
+                    <div class="footer__copy">
+                        © 2003-2025 Banca Marco Polo S.p.A. - All rights reserved
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <div class="footer__socials">
+                        
+                            
+                            
+                            
+                                <a href="https://it.linkedin.com" target="_blank" aria-label="Linkedin">
+                                    <span class="icon-linkedin">
+                                        <img class="logos" src="Linkedin.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                                <a href="https://x.com/" target="_blank" aria-label="X">
+                                    <span class="icon-twitter">
+                                        <img class="logos" src="X.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+
+                            
+                            
+                                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                                    <span class="icon-instagram">
+                                        <img class="logos" src="Instagram.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                            
+                            
+                                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                                    <span class="icon-facebook">
+                                        <img class="logos" src="Facebook.png">
+                                    </span>
+                                </a>
+                            
+    
+
+                            
+                            
+                                <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+                                    <span class="icon-youtube">
+                                        <img class="logos" src="Youtube.png">
+                                    </span>
+                                </a>
+                            
+                    
+                            
+    
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
