@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo Registrazione Page, BMP Registrazione Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="Javascript__registrazione.js"></script>
+</head>
+<body>
+    <div id="blueBackground__loginAndReg">
+        <div id="whiteBackground__loginAndReg">
+            <a href="HomePage.html">
+                <picture>
+                    <source srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                    <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+                </picture>
+            </a>
+        </div>
+    </div>
+    
+    <div id="greyBar__loginAndReg"></div>
+
+    <div id="langButton" style="top:20px;left:33.33%;z-index:1;">
+        <button class="btn btn-primary no-border-left-radius" onclick="mostraLingue()">
+            Cambia Lingua:
+        </button>
+        <div>
+            <a href="#">Italiano</a>
+            <a href="Registrazione_eng.html">English (UK)</a>
+        </div>
+    </div>
+
+    <span style="position:absolute;"></span>
+
+    <div id="mainPage__reg">
+        <br><br>
+        <h2>Registrazione</h2><br><br>
+        <p>Sei già nostro cliente? <a href="Login.html">Fai Login qui</a></p>
+        <span style="font-size:12px;">
+            Tutti i campi indicati con un asterisco
+            <span style="color:red">*</span> sono obbligatori.
+        </span>
+        <hr>
+
+        <form action="Registrazione.php" accept-charset="UTF-8" method="post" target="_self" enctype="multipart/form-data">
+
+            <!-- 1. Informazioni Anagrafiche -->
+            <fieldset>
+                <legend>Informazioni Anagrafiche</legend>
+
+                <label for="Nome_cliente">Nome:<span style="color:red">*</span></label>
+                <input id="Nome_cliente" type="text" name="Nome_cliente" required pattern="^[A-Za-z]+$">
+
+                <label for="Cognome_cliente">Cognome:<span style="color:red">*</span></label>
+                <input id="Cognome_cliente" type="text" name="Cognome_cliente" required pattern="[A-Za-z]+">
+
+                <label for="DOB_cliente">Data di nascita:<span style="color:red">*</span></label>
+                <input id="DOB_cliente" type="date" name="DOB_cliente" required>
+
+                <label for="POB_cliente">Luogo di nascita:<span style="color:red">*</span></label>
+                <input id="POB_cliente" type="text" name="POB_cliente" required>
+
+                <label for="CF_cliente">Codice fiscale:<span style="color:red">*</span></label>
+                <input id="CF_cliente" type="text" name="CF_cliente" required
+                    pattern="[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]">
+
+                <label for="Genere_cliente">Genere:</label>
+                <select id="Genere_cliente" name="Genere_cliente">
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="maschio">Maschio</option>
+                    <option value="femmina">Femmina</option>
+                    <option value="non_binario">Non binario</option>
+                    <option value="altro">Altro</option>
+                    <option value="preferisco_non_dirlo">Preferisco non dirlo</option>
+                </select>
+
+                <label for="Nazion_cliente">Nazionalità:<span style="color:red">*</span></label>
+                <input id="Nazion_cliente" type="text" name="Nazion_cliente" required pattern="[A-Za-z]+">
+
+                <label for="Cittadinanza_cliente">Cittadinanza:<span style="color:red">*</span></label>
+                <input id="Cittadinanza_cliente" type="text" name="Cittadinanza_cliente" required pattern="[A-Za-z]+">
+            </fieldset>
+            <hr>
+            <!-- 2. Indirizzo e Contatti -->
+            <fieldset>
+                <legend>Indirizzo e Contatti</legend>
+
+                <label for="Residenza_cliente">Indirizzo:<span style="color:red">*</span></label>
+                <input id="Residenza_cliente" type="text" name="Residenza_cliente" required>
+
+                <label for="CAP_cliente">CAP:<span style="color:red">*</span></label>
+                <input id="CAP_cliente" type="text" name="CAP_cliente" required pattern="\d{5}">
+
+                <label for="Città_cliente">Città:<span style="color:red">*</span></label>
+                <input id="Città_cliente" type="text" name="Città_cliente" required pattern="[A-Za-z]+">
+
+                <label for="Provincia_cliente">Provincia:<span style="color:red">*</span></label>
+                <input id="Provincia_cliente" type="text" name="Provincia_cliente" required pattern="[A-Za-z]{2}">
+
+                <label for="Regione_cliente">Regione:<span style="color:red">*</span></label>
+                <input id="Regione_cliente" type="text" name="Regione_cliente" required>
+
+                <label for="Telefono_cliente">Telefono:<span style="color:red">*</span></label>
+                <input id="Telefono_cliente" type="tel" name="Telefono_cliente" required pattern="^\+?[0-9\s\-]{7,15}$">
+
+                <label for="Email_cliente">Email:<span style="color:red">*</span></label>
+                <input id="Email_cliente" type="email" name="Email_cliente" required>
+            </fieldset>
+            <hr>
+            <!-- 3. Documento d'identità -->
+            <fieldset>
+                <legend>Documento d'identità</legend>
+
+                <label for="TipoDoc_cliente">Tipo di documento:<span style="color:red">*</span></label>
+                <select id="TipoDoc_cliente" name="TipoDoc_cliente" required>
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="carta_identita">Carta d'identità</option>
+                    <option value="passaporto">Passaporto</option>
+                    <option value="patente">Patente</option>
+                </select>
+
+                <label for="NumDoc_cliente">Numero documento:<span style="color:red">*</span></label>
+                <input id="NumDoc_cliente" type="text" name="NumDoc_cliente" required pattern="^[0-9 ]+$">
+
+                <label for="DataRilascioDoc_cliente">Data di rilascio:<span style="color:red">*</span></label>
+                <input id="DataRilascioDoc_cliente" type="date" name="DataRilascioDoc_cliente" required>
+
+                <label for="DataScadDoc_cliente">Data di scadenza:<span style="color:red">*</span></label>
+                <input id="DataScadDoc_cliente" type="date" name="DataScadDoc_cliente" required>
+
+                <label for="EnteEmittenteDoc_cliente">Ente emittente:<span style="color:red">*</span></label>
+                <input id="EnteEmittenteDoc_cliente" type="text" name="EnteEmittenteDoc_cliente" required pattern="[A-Za-zàèìòùéÈÉÌÍÒÓÙÚÀÁ, ]+">
+
+                <label for="UploadDoc_cliente">Carica documento:<span style="color:red">*</span></label>
+                <button class="btn btn-primary" id="btn_UploadDoc_cliente" type="button"
+                onclick="document.getElementById('UploadDoc_cliente').click()">Scegli file</button>
+                <input id="UploadDoc_cliente" type="file" style="display:none;"
+                name="UploadDoc_cliente" accept=".pdf,.jpg,.png" required>
+            </fieldset>
+            <hr>
+            <!-- 4. Situazione lavorativa -->
+            <fieldset>
+                <legend>Situazione lavorativa</legend>
+
+                <label for="Occupazione_cliente">Occupazione:<span style="color:red">*</span></label>
+                <select id="Occupazione_cliente" name="Occupazione_cliente" required>
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="studente">Studente</option>
+                    <option value="dipendente">Lavoratore dipendente</option>
+                    <option value="autonomo">Lavoratore autonomo</option>
+                    <option value="disoccupato">Disoccupato</option>
+                    <option value="pensionato">Pensionato</option>
+                </select>
+
+                <label for="Professione_cliente">Professione:</label>
+                <input id="Professione_cliente" type="text" name="Professione_cliente" pattern="[A-Za-z]+">
+
+                <label for="SettLavorativo_cliente">Settore lavorativo:</label>
+                <input id="SettLavorativo_cliente" type="text" name="SettLavorativo_cliente" pattern="[A-Za-z]+">
+
+                <label for="NomeAzienda_cliente">Nome dell'azienda:</label>
+                <input id="NomeAzienda_cliente" type="text" name="NomeAzienda_cliente" pattern="[A-Za-z, 0-9]+">
+
+                <label for="RAL_cliente">Reddito annuo lordo:<span style="color:red">*</span></label>
+                <select id="RAL_cliente" name="RAL_cliente" required>
+                    <option value="" hidden selected>Seleziona--</option>
+                    <option value="0-15000">0 - 15.000 €</option>
+                    <option value="15000-30000">15.000 - 30.000 €</option>
+                    <option value="30000-50000">30.000 - 50.000 €</option>
+                    <option value="50000+">Oltre 50.000 €</option>
+                </select>
+
+                <label for="FinalitàConto_cliente">Finalità del conto:</label>
+                <select id="FinalitàConto_cliente" name="FinalitàConto_cliente">
+                    <option value="" hidden selected>--Seleziona--</option>
+                    <option value="stipendio">Accredito stipendio</option>
+                    <option value="risparmio">Risparmio</option>
+                    <option value="investimenti">Investimenti</option>
+                    <option value="altro">Altro</option>
+                </select>
+            </fieldset>
+            <hr>
+            <!-- 5. Consensi -->
+            <div>
+                <legend>Consensi</legend>
+
+                <input type="checkbox" name="accetta_termine" required>
+                <span>
+                    Accetto i <a href="Termini_e_condizioni.html">termini e condizioni</a><span style="color:red">*</span>
+                </span>
+
+                <input type="checkbox" name="accetta_privacy" required>
+                <span>
+                    Acconsento al trattamento dei miei dati personali secondo 
+                    l'<a href="Privacy_policy.html">Informativa Privacy</a> <span style="color:red">*</span>
+                </span>
+
+                <input type="checkbox" name="marketing_optin">
+                <span>
+                    Acconsento a ricevere comunicazioni promozionali
+                </span>
+            </div>
+            <hr>
+            <!-- 6. Creazione Account -->
+            <fieldset>
+                <legend>Account</legend>
+                <label for="PersonalID_cliente" onmouseenter="DescrPersID1()" onmouseleave="DescrPersID2()">
+                    Personal-ID (10 cifre) <span style="color:red">*</span>:
+                </label>
+                <input id="PersonalID_cliente" name="PersonalID_cliente" type="text" pattern="^[0-9]{10}$" required>
+                <label for="Password_cliente">Password <span style="color:red">*</span>:</label>
+                <input id="Password_cliente" name="Password_cliente" type="password" pattern="^.{8,}$" required>
+            </fieldset><hr>
+
+            <button type="submit" class="btn btn-primary" style="border:none">Registrati</button>
+        </form>
+
+        <br>
+        <p>Sei già nostro cliente? <a href="Login.html">Fai Login qui</a></p>
+    </div>
+
+    <span id="fileName_UploadDoc_cliente"
+    style="position:absolute;font-size:10px;color:rgb(127,127,127);"></span>
+    <!--Questo span è il nome del file caricato dall'utente. Appare sotto il bottone
+    con id="btn_UploadDoc_cliente"-->
+    <div id="descr_PersonalID_cliente"
+    style="position:absolute;color:black;background-color:white;border:1px solid black;
+    font-size:12px; display:none;">
+        Il Personal-ID è un numero di 10 cifre che vi servirà per accedere al vostro account in un 
+        secondo momento. È un identificativo per il vostro account.
+    </div>
+    <!--Questo div appare sotto l'etichetta 'Personal-ID' quando l'utente ci va sopra con il mouse.-->
+</body>
+</html>

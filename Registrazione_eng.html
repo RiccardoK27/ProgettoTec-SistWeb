@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Marco Polo Bank Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Marco Polo Bank, MPB, Marco Polo Bank Registration Page, MPB Registration Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marco Polo Bank</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="Javascript__registrazione.js"></script>
+</head>
+<body>
+    <div id="blueBackground__loginAndReg">
+        <div id="whiteBackground__loginAndReg">
+            <a href="HomePage.html">
+                <picture>
+                    <source srcset="BMPLogo.png" alt="Marco Polo Bank Logo" width="241" media="(min-width:751px)">
+                    <img src="BMPLogosmall.png" alt="Marco Polo Bank Logo" width="150">
+                </picture>
+            </a>
+        </div>
+    </div>
+    
+    <div id="greyBar__loginAndReg"></div>
+
+    <div id="langButton" style="top:20px;left:33.33%;z-index:1;">
+        <button class="btn btn-primary no-border-left-radius" onclick="mostraLingue()">
+            Change Language:
+        </button>
+        <div>
+            <a href="Registrazione.html">Italiano</a>
+            <a href="#">English (UK)</a>
+        </div>
+    </div>
+
+    <span style="position:absolute;"></span>
+
+    <div id="mainPage__reg">
+        <br><br>
+        <h2>Registration</h2><br><br>
+        <p>Already a customer? <a href="Login_eng.html">Login here</a></p>
+        <span style="font-size:12px;">
+            All fields marked with an asterisk
+            <span style="color:red">*</span> are mandatory.
+        </span>
+        <hr>
+
+        <form action="Registrazione_eng.php" accept-charset="UTF-8" method="post" target="_self" enctype="multipart/form-data">
+
+            <!-- 1. Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="Nome_cliente">First Name:<span style="color:red">*</span></label>
+                <input id="Nome_cliente" type="text" name="Nome_cliente" required pattern="^[A-Za-z]+$">
+
+                <label for="Cognome_cliente">Last Name:<span style="color:red">*</span></label>
+                <input id="Cognome_cliente" type="text" name="Cognome_cliente" required pattern="[A-Za-z]+">
+
+                <label for="DOB_cliente">Date of Birth:<span style="color:red">*</span></label>
+                <input id="DOB_cliente" type="date" name="DOB_cliente" required>
+
+                <label for="POB_cliente">Place of Birth:<span style="color:red">*</span></label>
+                <input id="POB_cliente" type="text" name="POB_cliente" required>
+
+                <label for="CF_cliente">Tax Code:<span style="color:red">*</span></label>
+                <input id="CF_cliente" type="text" name="CF_cliente" required>
+
+                <label for="Genere_cliente">Gender:</label>
+                <select id="Genere_cliente" name="Genere_cliente">
+                    <option value="" hidden selected>--Select--</option>
+                    <option value="maschio">Male</option>
+                    <option value="femmina">Female</option>
+                    <option value="non_binario">Non-binary</option>
+                    <option value="altro">Other</option>
+                    <option value="preferisco_non_dirlo">Prefer not to say</option>
+                </select>
+
+                <label for="Nazion_cliente">Nationality:<span style="color:red">*</span></label>
+                <input id="Nazion_cliente" type="text" name="Nazion_cliente" required pattern="[A-Za-z]+">
+
+                <label for="Cittadinanza_cliente">Citizenship:<span style="color:red">*</span></label>
+                <input id="Cittadinanza_cliente" type="text" name="Cittadinanza_cliente" required pattern="[A-Za-z]+">
+            </fieldset>
+            <hr>
+            <!-- 2. Address and Contacts -->
+            <fieldset>
+                <legend>Address and Contacts</legend>
+
+                <label for="Residenza_cliente">Address:<span style="color:red">*</span></label>
+                <input id="Residenza_cliente" type="text" name="Residenza_cliente" required>
+
+                <label for="CAP_cliente">Postal Code:<span style="color:red">*</span></label>
+                <input id="CAP_cliente" type="text" name="CAP_cliente" required pattern="\d{5}">
+
+                <label for="Città_cliente">City:<span style="color:red">*</span></label>
+                <input id="Città_cliente" type="text" name="Città_cliente" required pattern="[A-Za-z]+">
+
+                <label for="Provincia_cliente">Province:<span style="color:red">*</span></label>
+                <input id="Provincia_cliente" type="text" name="Provincia_cliente" required pattern="[A-Za-z]{2}">
+
+                <label for="Regione_cliente">Region:<span style="color:red">*</span></label>
+                <input id="Regione_cliente" type="text" name="Regione_cliente" required>
+
+                <label for="Telefono_cliente">Phone:<span style="color:red">*</span></label>
+                <input id="Telefono_cliente" type="tel" name="Telefono_cliente" required pattern="^\+?[0-9\s\-]{7,15}$">
+
+                <label for="Email_cliente">Email:<span style="color:red">*</span></label>
+                <input id="Email_cliente" type="email" name="Email_cliente" required>
+            </fieldset>
+            <hr>
+            <!-- 3. Identity Document -->
+            <fieldset>
+                <legend>Identity Document</legend>
+
+                <label for="TipoDoc_cliente">Document Type:<span style="color:red">*</span></label>
+                <select id="TipoDoc_cliente" name="TipoDoc_cliente" required>
+                    <option value="" hidden selected>--Select--</option>
+                    <option value="carta_identita">ID Card</option>
+                    <option value="passaporto">Passport</option>
+                    <option value="patente">Driver's License</option>
+                </select>
+
+                <label for="NumDoc_cliente">Document Number:<span style="color:red">*</span></label>
+                <input id="NumDoc_cliente" type="text" name="NumDoc_cliente" required pattern="^[0-9 ]+$">
+
+                <label for="DataRilascioDoc_cliente">Issue Date:<span style="color:red">*</span></label>
+                <input id="DataRilascioDoc_cliente" type="date" name="DataRilascioDoc_cliente" required>
+
+                <label for="DataScadDoc_cliente">Expiration Date:<span style="color:red">*</span></label>
+                <input id="DataScadDoc_cliente" type="date" name="DataScadDoc_cliente" required>
+
+                <label for="EnteEmittenteDoc_cliente">Issuing Authority:<span style="color:red">*</span></label>
+                <input id="EnteEmittenteDoc_cliente" type="text" name="EnteEmittenteDoc_cliente" required>
+
+                <label for="UploadDoc_cliente">Upload Document:<span style="color:red">*</span></label>
+                <button class="btn btn-primary" id="btn_UploadDoc_cliente" type="button"
+                onclick="document.getElementById('UploadDoc_cliente').click()">Choose File</button>
+                <input id="UploadDoc_cliente" type="file" style="display:none;"
+                name="UploadDoc_cliente" accept=".pdf,.jpg,.png" required>
+            </fieldset>
+            <hr>
+            <!-- 4. Employment Situation -->
+            <fieldset>
+                <legend>Employment Situation</legend>
+
+                <label for="Occupazione_cliente">Occupation:<span style="color:red">*</span></label>
+                <select id="Occupazione_cliente" name="Occupazione_cliente" required>
+                    <option value="" hidden selected>--Select--</option>
+                    <option value="studente">Student</option>
+                    <option value="dipendente">Employee</option>
+                    <option value="autonomo">Self-employed</option>
+                    <option value="disoccupato">Unemployed</option>
+                    <option value="pensionato">Retired</option>
+                </select>
+
+                <label for="Professione_cliente">Profession:</label>
+                <input id="Professione_cliente" type="text" name="Professione_cliente" pattern="[A-Za-z]+">
+
+                <label for="SettLavorativo_cliente">Industry:</label>
+                <input id="SettLavorativo_cliente" type="text" name="SettLavorativo_cliente" pattern="[A-Za-z]+">
+
+                <label for="NomeAzienda_cliente">Company Name:</label>
+                <input id="NomeAzienda_cliente" type="text" name="NomeAzienda_cliente" pattern="[A-Za-z, 0-9]+">
+
+                <label for="RAL_cliente">Gross Annual Income:<span style="color:red">*</span></label>
+                <select id="RAL_cliente" name="RAL_cliente" required>
+                    <option value="" hidden selected>--Select--</option>
+                    <option value="0-15000">€0 - €15,000</option>
+                    <option value="15000-30000">€15,000 - €30,000</option>
+                    <option value="30000-50000">€30,000 - €50,000</option>
+                    <option value="50000+">Over €50,000</option>
+                </select>
+
+                <label for="FinalitàConto_cliente">Account Purpose:</label>
+                <select id="FinalitàConto_cliente" name="FinalitàConto_cliente">
+                    <option value="" hidden selected>--Select--</option>
+                    <option value="stipendio">Salary deposit</option>
+                    <option value="risparmio">Savings</option>
+                    <option value="investimenti">Investments</option>
+                    <option value="altro">Other</option>
+                </select>
+            </fieldset>
+            <hr>
+            <!-- 5. Consents -->
+            <div>
+                <legend>Consents</legend>
+
+                <input type="checkbox" name="accetta_termine" required>
+                <span>
+                    I accept the <a href="Termini_e_condizioni_eng.html">terms and conditions</a><span style="color:red">*</span>
+                </span>
+
+                <input type="checkbox" name="accetta_privacy" required>
+                <span>
+                    I consent to the processing of my personal data in accordance with the
+                    <a href="Privacy_policy_eng.html">Privacy Policy</a> <span style="color:red">*</span>
+                </span>
+
+                <input type="checkbox" name="marketing_optin">
+                <span>
+                    I agree to receive promotional communications
+                </span>
+            </div>
+            <hr>
+            <!-- 6. Account Creation -->
+            <fieldset>
+                <legend>Account</legend>
+                <label for="PersonalID_cliente" onmouseenter="DescrPersID1()" onmouseleave="DescrPersID2()">
+                    Personal-ID (10 digits): <span style="color:red">*</span>:
+                </label>
+                <input id="PersonalID_cliente" name="PersonalID_cliente" type="text" pattern="^[0-9]{10}$" required>
+                <label for="Password_cliente">Password: <span style="color:red">*</span>:</label>
+                <input id="Password_cliente" name="Password_cliente" type="password" pattern="^.{8,}$" required>
+            </fieldset><hr>
+
+            <button type="submit" class="btn btn-primary" style="border:none">Register</button>
+        </form>
+
+        <br>
+        <p>Already a customer? <a href="Login_eng.html">Login here</a></p>
+    </div>
+
+    <span id="fileName_UploadDoc_cliente"
+    style="position:absolute;font-size:10px;color:rgb(127,127,127);"></span>
+    <!--Questo span è il nome del file caricato dall'utente. Appare sotto il bottone
+    con id="btn_UploadDoc_cliente"-->
+
+    <div id="descr_PersonalID_cliente"
+    style="position:absolute;color:black;background-color:white;border:1px solid black;
+    font-size:12px; display:none;">
+        The Personal-ID is a 10-digit number that you will use to access your account later. 
+        It is an identifier for your account.
+    </div>
+    <!--Questo div appare sotto l'etichetta 'Personal-ID' quando l'utente ci va sopra con il mouse.-->
+</body>
+</html>

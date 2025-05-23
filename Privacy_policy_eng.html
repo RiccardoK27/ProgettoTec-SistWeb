@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Banca Marco Polo Home Page">
+    <meta name="author" content="Riccardo Klompenhouwer">
+    <meta name="author" content="Giuseppe d'Amato">
+    <meta name="keywords" content="Banca Marco Polo, BMP, Banca Marco Polo T&Cs Page, BMP T&Cs Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banca Marco Polo</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="Stili.css" type="text/css">
+    <link rel="icon" href="BMPIcon3.ico">
+    <script type="application/Javascript" src="bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script type="application/Javascript" src="Javascript.js"></script>
+</head>
+<body>
+    <div id="blueBackground"></div> <!--Questo div sta sopra, dietro la barra di navigazione.-->
+    <div id="whiteBackground"></div> <!--Questo div sta sempre dietro il logo.-->
+
+    <div id="navigationBar">
+        <button id="sideMenuButton" class="btn btn-link" onclick="showSideMenu()">Menu</button>
+        <!--Questo bottone sopra è nascosta se la larghezza dello schermo è superiore a 750px.-->
+        <a href="HomePage_eng.html">
+            <picture>
+                <source id="logo" srcset="BMPLogo.png" alt="Logo Banca Marco Polo" width="241" media="(min-width:751px)">
+                <!--Note to self: please keep the id="logo" above. It's used in JS.-->
+                <img src="BMPLogosmall.png" alt="Logo Banca Marco Polo" width="150">
+            </picture>
+        </a>
+        <div id="navigationBarOptions">
+            <div> <!--Ci sono i div (genitori dei tag <a> sottostanti) perché volevo che la
+                larghezza del sottolineamento animato fosse relativa alla larghezza del
+                testo, non alla larghezza (maggiore) dei figli flex di navigationBarOptions-->
+
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <!--Ho aggiunto questo span perché, quando il viewport si rimpicciolisce,
+                voglio che ci sia un po' di spazio tra i bottoni.-->
+
+                <a href="ChiSiamo_eng.html" class="ChiSiamo_btn">
+                    About us
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Personal_eng.html" class="Personal_btn">
+                    Personal
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+            <div>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+                <a href="Aziende_eng.html" class="Aziende_btn">
+                    Business
+                </a>
+                <span style="visibility: hidden;font-size: smaller;">-</span>
+            </div>
+        </div>
+        <div id="login_and_registration">
+            <a id="loginButton" href="Login_eng.html" class="btn btn-link">Login</a>
+            <a id="registrationButton" href="Registrazione_eng.html" class="btn btn-link">Sign in</a>
+        </div>
+    </div>
+
+    <div id="translucentBackground" onclick="collapseSideMenu()"></div>
+    <div id="sideMenu">
+        <button onclick="collapseSideMenu()">
+            <span style="visibility:hidden">------</span>
+            &gt
+            <div style="visibility:hidden">-</div>
+        </button>
+        <div>
+            <a href="ChiSiamo_eng.html" class="ChiSiamo_btn">
+                About us
+            </a>
+        </div>
+        <div>
+            <a href="Personal_eng.html" class="Personal_btn">
+                Personal
+            </a>
+        </div>
+        <div>
+            <a href="Aziende_eng.html" class="Aziende_btn">
+                Business
+            </a>
+        </div>
+    </div>
+
+    <div id="greyBar"></div>
+
+    <div id="langButton">
+    <button class="btn btn-primary no-border-top-radius" onclick="mostraLingue()">Change Language:</button>
+    <div>
+        <a href="Privacy_policy.html">Italiano</a>
+        <a href="#">English (UK)</a>
+    </div>
+    </div>
+
+    <div style="height: 105px;"></div>
+
+    <div class="text_container">
+<h1 style="text-align: center;">Privacy Policy</h1><br>
+
+<p>At Banca Marco Polo, your privacy is a top priority. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services. Please read this policy carefully. If you do not agree with the terms of this policy, please do not access the site.</p>
+
+<h3>1. Information We Collect</h3>
+
+<p>We collect personal information that you voluntarily provide to us when you register on the website, use our online banking services, or otherwise interact with us. This information may include:</p>
+
+<ul>
+  <li>Full name</li>
+  <li>Email address</li>
+  <li>Phone number</li>
+  <li>Mailing address</li>
+  <li>Date of birth</li>
+  <li>Government-issued identification numbers</li>
+  <li>Financial and payment information</li>
+  <li>Login credentials and security questions</li>
+</ul>
+
+<h3>2. How We Use Your Information</h3>
+
+<p>We use your personal information to:</p>
+
+<ul>
+  <li>Provide, operate, and maintain our services</li>
+  <li>Improve, personalize, and expand our website</li>
+  <li>Understand and analyze how you use our website</li>
+  <li>Process your transactions and manage your accounts</li>
+  <li>Communicate with you, including for customer service and updates</li>
+  <li>Send you marketing and promotional messages, if you have opted in</li>
+  <li>Prevent fraudulent transactions and ensure security</li>
+  <li>Comply with legal obligations</li>
+</ul>
+
+<h3>3. Sharing of Information</h3>
+
+<p>We do not sell your personal information. We may share your information with:</p>
+
+<ul>
+  <li>Trusted service providers who perform services on our behalf</li>
+  <li>Regulatory and legal authorities, when required by law</li>
+  <li>Third parties in connection with a merger, sale, or acquisition of our company</li>
+</ul>
+
+<h3>4. Data Security</h3>
+
+<p>We implement appropriate technical and organizational measures to protect your personal data. This includes encryption, firewalls, secure servers, and access controls. However, no system is completely secure, and we cannot guarantee absolute security.</p>
+
+<h3>5. Your Privacy Rights</h3>
+
+<p>Depending on your jurisdiction, you may have rights including:</p>
+
+<ul>
+  <li>The right to access personal data we hold about you</li>
+  <li>The right to request correction or deletion of your data</li>
+  <li>The right to object to or restrict certain processing</li>
+  <li>The right to withdraw consent at any time</li>
+  <li>The right to data portability</li>
+</ul>
+
+<p>To exercise these rights, please contact us using the information below.</p>
+
+<h3>6. Cookies and Tracking Technologies</h3>
+
+<p>We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and deliver personalized content. You can manage cookie preferences in your browser settings.</p>
+
+<h3>7. Third-Party Links</h3>
+
+<p>Our website may contain links to other websites. We are not responsible for the privacy practices or the content of third-party websites.</p>
+
+<h3>8. Children's Privacy</h3>
+
+<p>Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from children without parental consent.</p>
+
+<h3>9. Changes to This Policy</h3>
+
+<p>We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on our website with a new effective date.</p>
+
+<h3>10. Contact Us</h3>
+
+<p>If you have questions or concerns about this Privacy Policy or our data practices, please contact us at:</p>
+
+<p>Banca Marco Polo<br>
+Email: privacy@bancamarcopolo.com<br>
+Phone:  +39 347 747 2533<br>
+Address: Via dello Scalo di S. Lorenzo, 10</p>
+
+    </div>
+
+        <footer>
+        <div class="footer__wrap container">
+            <div class="footer__upper">
+                <div class="footer__mainLink">
+                    
+                        <a href="ChiSiamo_eng.html" class="footer__link">About us</a>
+                    
+                        <a href="Personal_eng.html" class="footer__link">Personal</a>
+                    
+                        <a href="Aziende_eng.html" class="footer__link">Business</a>
+                     
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <div class="footer__col">
+                    
+                        <a class="footer__logo" href="HomePage_eng.html">
+                            <img alt="Logo UniCredit footer" src="BMPLogo.png"/>
+                            
+                        </a>
+                    
+                    <div class="footer__copy">
+                        © 2003-2025 Banca Marco Polo S.p.A. - All rights reserved
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <div class="footer__socials">
+                        
+                            
+                            
+                            
+                                <a href="https://it.linkedin.com" target="_blank" aria-label="Linkedin">
+                                    <span class="icon-linkedin">
+                                        <img class="logos" src="Linkedin.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                                <a href="https://x.com/" target="_blank" aria-label="X">
+                                    <span class="icon-twitter">
+                                        <img class="logos" src="X.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+
+                            
+                            
+                                <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                                    <span class="icon-instagram">
+                                        <img class="logos" src="Instagram.png">
+                                    </span>
+                                </a>
+                            
+                            
+                            
+                            
+                            
+                            
+                                <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+                                    <span class="icon-facebook">
+                                        <img class="logos" src="Facebook.png">
+                                    </span>
+                                </a>
+                            
+    
+
+                            
+                            
+                                <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+                                    <span class="icon-youtube">
+                                        <img class="logos" src="Youtube.png">
+                                    </span>
+                                </a>
+                            
+                    
+                            
+    
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -33,7 +33,7 @@
         </button>
         <div>
             <a href="#">Italiano</a>
-            <a href="#">English (UK)</a>
+            <a href="Registrazione_eng.html">English (UK)</a>
         </div>
     </div>
 
@@ -42,7 +42,7 @@
     <div id="mainPage__reg">
         <br><br>
         <h2>Registrazione</h2><br><br>
-        <p>Siete già un nostro cliente? <a href="Login.html">Fate Login qui</a></p>
+        <p>Sei già nostro cliente? <a href="Login.html">Fai Login qui</a></p>
         <span style="font-size:12px;">
             Tutti i campi indicati con un asterisco
             <span style="color:red">*</span> sono obbligatori.
@@ -55,176 +55,90 @@ function alert($msg) {
     exit;
 }
 
-// 1. Informazioni Anagrafiche
+function validate($postdatum, $errorMessage, $regexp = "/.*/") {
+
+    /*La variabile regexp ha il valore default sopra perché voglio che sia una variabilie opzionale.
+    Non tutti dati POST hanno un regexp contro il quale devono essere confrontati.*/
+    
+    if (trim($postdatum)==="") {
+        alert($errorMessage);
+        
+    /* La funzione trim() rimuove gli spazi bianchi (e altri caratteri) all'inizio e alla
+    fine di una stringa. Serve per evitare input vuoti o con soli spazi.*/
+
+    } else {
+        if (!preg_match($regexp, $postdatum)) {
+            alert($errorMessage . ' correttamente');
+        }
+    }
+} 
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (empty($_POST["Nome_cliente"])) {
-        alert("Il nome non è stato inserito");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Nome_cliente"])) {
-            alert("Il nome non è stato inserito correttamente");
-        }
-    }
 
-    if (empty($_POST["Cognome_cliente"])) {
-        alert("Il cognome non è stato inserito");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Cognome_cliente"])) {
-            alert("Il cognome non è stato inserito correttamente");
-        }
-    }
+    // 1. Informazioni Anagrafiche
+    validate($_POST["Nome_cliente"], "Il nome non è stato inserito", "/\w+/");
 
-    if (empty($_POST["DOB_cliente"])) {
-        alert("La data di nascita non è stata inserita");
-    }
+    validate($_POST["Cognome_cliente"], "Il cognome non è stato inserito", "/\w+/");
 
-    if (empty($_POST["POB_cliente"])) {
-        alert("Il luogo di nascita non è stato inserito");
-    }
+    validate($_POST["DOB_cliente"], "La data di nascita non è stata inserita");
 
-    if (empty($_POST["CF_cliente"])) {
-        alert("Il codice fiscale non è stato inserito");
-    } else {
-        if (!preg_match("/[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]/", $_POST["CF_cliente"])) {
-            alert("Il codice fiscale non è stato inserito correttamente");
-        }
-    }
+    validate($_POST["POB_cliente"], "Il luogo di nascita non è stato inserito");
 
-    if (empty($_POST["Nazion_cliente"])) {
-        alert("La nazionalità non è stata inserita");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Nazion_cliente"])) {
-            alert("La nazionalità non è stata inserita correttamente");
-        }
-    }
+    validate($_POST["CF_cliente"], "Il codice fiscale non è stato inserito", "/[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]/");
 
-    if (empty($_POST["Cittadinanza_cliente"])) {
-        alert("La cittadinanza non è stata inserita");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Cittadinanza_cliente"])) {
-            alert("La cittadinanza non è stata inserita correttamente");
-        }
-    }
+    validate($_POST["Nazion_cliente"], "La nazionalità non è stata inserita", "/\w+/");
+
+    validate($_POST["Cittadinanza_cliente"], "La cittadinanza non è stata inserita", "/\w+/");
 
     // 2. Contatti
-    if (empty($_POST["Residenza_cliente"])) {
-        alert('L\\\'indirizzo di residenza non è stato inserito');
-    } else {
-        if (!preg_match("/[A-Za-z ,0-9]+/", $_POST["Residenza_cliente"])) {
-            alert('L\\\'indirizzo di residenza non è stato inserito correttamente');
-        }
-    }
+    validate($_POST["Residenza_cliente"], 'L\\\'indirizzo di residenza non è stato inserito', "/[A-Za-z ,0-9]+/");
 
-    if (empty($_POST["CAP_cliente"])) {
-        alert("Il CAP non è stato inserito");
-    } else {
-        if (!preg_match("/[0-9]{5}/", $_POST["CAP_cliente"])) {
-            alert("Il CAP non è stato inserito correttamente");
-        }
-    }
+    validate($_POST["CAP_cliente"], "Il CAP non è stato inserito", "/[0-9]{5}/");
 
-    if (empty($_POST["Città_cliente"])) {
-        alert("La città non è stata inserita");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Città_cliente"])) {
-            alert("La città non è stata inserita correttamente");
-        }
-    }
+    validate($_POST["Città_cliente"], "La città non è stata inserita", "/\w+/");
 
-    if (empty($_POST["Provincia_cliente"])) {
-        alert("La provincia non è stata inserita");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Provincia_cliente"])) {
-            alert("La provincia non è stata inserita correttamente");
-        }
-    }
+    validate($_POST["Provincia_cliente"], "La provincia non è stata inserita", "/\w+/");
 
-    if (empty($_POST["Regione_cliente"])) {
-        alert("La regione non è stata inserita");
-    } else {
-        if (!preg_match("/\w+/", $_POST["Regione_cliente"])) {
-            alert("La regione non è stata inserita correttamente");
-        }
-    }
+    validate($_POST["Regione_cliente"], "La regione non è stata inserita", "/\w+/");
 
-    if (empty($_POST["Tel_cliente"])) {
-        alert("Il numero di telefono non è stato inserito");
-    } else {
-        if (!preg_match("/^[^A-Za-z\n]+$/", $_POST["Tel_cliente"])) {
-            alert("Il numero di telefono non è stato inserito correttamente");
-        }
-    }
+    validate($_POST["Tel_cliente"], "Il numero di telefono non è stato inserito", "/^[^A-Za-z\n]+$/");
 
-    if (empty($_POST["Email_cliente"])) {
+    if (trim($_POST["Email_cliente"])==="") {
         alert('L\\\'email non è stata inserita');
     } else {
-        if (!preg_match("/^[A-Za-z.0-9]+@[A-Za-z.0-9]+\.[a-z]{2,}$/", $_POST["Email_cliente"]) ||
-            !filter_var($_POST["Email_cliente"], FILTER_VALIDATE_EMAIL)) {
+        if (!filter_var($_POST["Email_cliente"], FILTER_VALIDATE_EMAIL)) {
             alert('L\\\'email non è stata inserita correttamente');
         }
     }
 
     // 3. Documento d'identità
-    if (empty($_POST["TipoDoc_cliente"])) {
-        alert("Il tipo di documento non è stato selezionato");
-    }
+    validate($_POST["TipoDoc_cliente"], "Il tipo di documento non è stato selezionato");
 
-    if (empty($_POST["NumDoc_cliente"])) {
-        alert("Il numero del documento non è stato inserito");
-    } else {
-        if (!preg_match("/^[0-9 ]+$/", $_POST["NumDoc_cliente"])) {
-            alert("Il numero del documento non è stato inserito correttamente");
-        }
-    }
+    validate($_POST["NumDoc_cliente"], "Il numero del documento non è stato inserito", "/^[0-9 ]+$/");
 
-    if (empty($_POST["DataRilascioDoc_cliente"])) {
-        alert("La data di rilascio non è stata inserita");
-    }
+    validate($_POST["DataRilascioDoc_cliente"], "La data di rilascio del documento non è stata inserita");
 
-    if (empty($_POST["DataScadDoc_cliente"])) {
-        alert("La data di scadenza non è stata inserita");
-    }
+    validate($_POST["DataScadDoc_cliente"], "La data di scadenza del documento non è stata inserita");
 
-    if (empty($_POST["EnteEmittenteDoc_cliente"])) {
-        alert('L\\\'ente emittente non è stato inserito');
-    } else {
-        if (!preg_match("/[A-Za-z, 0-9]+/", $_POST["EnteEmittenteDoc_cliente"])) {
-            alert('L\\\'ente emittente non è stato inserito correttamente');
-        }
-    }
+    validate($_POST["EnteEmittenteDoc_cliente"], 'L\\\'ente emittente non è stato inserito', "/[A-Za-z, 0-9]+/");
 
-    if (empty($_FILES["UploadDoc_cliente"]["name"])) {
-        alert("Il documento non è stato caricato");
-    }
+    validate($_FILES["UploadDoc_cliente"]["name"], "Il documento non è stato caricato");
 
     // 4. Situazione Lavorativa
-    if (empty($_POST["Occupazione_cliente"])) {
-        alert('L\\\'occupazione non è stata selezionata');
-    }
+    validate($_POST["Occupazione_cliente"], "L'occupazione non è stata selezionata");
 
-    if (empty($_POST["RAL_cliente"])) {
-        alert("Il reddito annuo lordo non è stato selezionato");
-    }
+    validate($_POST["RAL_cliente"], "Il reddito annuo lordo non è stato selezionato");
 
     // 5. Consensi
-    if (empty($_POST["accetta_termine"])) {
-        alert("Non hai accettato i termini e condizioni");
-    }
+    validate($_POST["accetta_termine"], "Non hai accettato i termini e condizioni");
 
-    if (empty($_POST["accetta_privacy"])) {
-        alert("Non hai acconsentito al trattamento dei dati personali");
-    }
+    validate($_POST["accetta_privacy"], "Non hai acconsentito al trattamento dei dati personali");
+
 
     // 6. Account
-    if (empty($_POST["PersonalID_cliente"])) {
-        alert("Personal-ID non inserito");
-    } else {
-        if (!preg_match("/^[0-9]{10}$/", $_POST["PersonalID_cliente"])) {
-            alert("Il Personal-ID non è stato inserito correttamente");
-        }
-    }
-    if (empty($_POST["Password_cliente"])) {
-        alert("Password non inserita");
-    }
+    validate($_POST["PersonalID_cliente"], "Personal-ID non inserito", "/^[0-9]{10}$/");
+
+    validate($_POST["Password_cliente"], "Password non inserita");
 
     // Fine validazione — dati validi
 
@@ -480,14 +394,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input type="checkbox" name="accetta_termine" required
                 <?php if (isset($_POST['accetta_termine'])) echo 'checked'; ?>>
                 <span>
-                    Accetto i <a href="#">termini e condizioni</a><span style="color:red">*</span>
+                    Accetto i <a href="Termini_e_condizioni.html">termini e condizioni</a><span style="color:red">*</span>
                 </span>
 
                 <input type="checkbox" name="accetta_privacy" required
                 <?php if (isset($_POST['accetta_privacy'])) echo 'checked'; ?>>
                 <span>
                     Acconsento al trattamento dei miei dati personali secondo 
-                    l'<a href="#">Informativa Privacy</a> <span style="color:red">*</span>
+                    l'<a href="Privacy_policy.html">Informativa Privacy</a> <span style="color:red">*</span>
                 </span>
 
                 <input type="checkbox" name="marketing_optin"
@@ -498,7 +412,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
             <hr>
 
-            <!--Creazione Account-->
+            <!-- 6. Creazione Account -->
             <fieldset>
                 <legend>Account</legend>
                 <label for="PersonalID_cliente" onmouseenter="DescrPersID1()" onmouseleave="DescrPersID2()">
@@ -510,11 +424,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input id="Password_cliente" name="Password_cliente" type="password" pattern="^.{8,}$" required>
             </fieldset><hr>
 
-            <button type="submit" class="btn btn-primary" style="border:none">Registratevi</button>
+            <button type="submit" class="btn btn-primary" style="border:none">Registrati</button>
         </form>
 
         <br>
-        <p>Siete già un nostro cliente? <a href="Login.html">Fate Login qui</a></p>
+        <p>Sei già nostro cliente? <a href="Login.html">Fai Login qui</a></p>
     </div>
 
     <span id="fileName_UploadDoc_cliente"
