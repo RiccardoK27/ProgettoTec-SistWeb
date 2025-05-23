@@ -48,183 +48,6 @@
         </span>
         <hr>
 
-<?php
-function alert($msg) {
-    echo '<script>alert(\''.$msg.'\');</script>';
-    exit;
-}
-
-function validate($postdatum, $errorMessage, $regexp = "/.*/") {
-
-    /*La variabile regexp ha il valore default sopra perché voglio che sia una variabilie opzionale.
-    Non tutti dati POST hanno un regexp contro il quale devono essere confrontati.*/
-    
-    if (trim($postdatum)==="") {
-        alert($errorMessage);
-        
-    /* La funzione trim() rimuove gli spazi bianchi (e altri caratteri) all'inizio e alla
-    fine di una stringa. Serve per evitare input vuoti o con soli spazi.*/
-
-    } else {
-        if (!preg_match($regexp, $postdatum)) {
-            alert($errorMessage . ' correctly');
-        }
-    }
-}
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
-    // 1. Personal Information
-    validate($_POST["Nome_cliente"], "First name was not entered", "/\w+/");
-
-    validate($_POST["Cognome_cliente"], "Last name was not entered", "/\w+/");
-
-    validate($_POST["DOB_cliente"], "Date of birth was not entered");
-
-    validate($_POST["POB_cliente"], "Place of birth was not entered");
-
-    validate($_POST["CF_cliente"], "Tax code was not entered", "/[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]/");
-
-    validate($_POST["Nazion_cliente"], "Nationality was not entered", "/\w+/");
-
-    validate($_POST["Cittadinanza_cliente"], "Citizenship was not entered", "/\w+/");
-
-    // 2. Contact Information
-    validate($_POST["Residenza_cliente"], 'Residential address was not entered', "/[A-Za-z ,0-9]+/");
-
-    validate($_POST["CAP_cliente"], "Postal code was not entered", "/[0-9]{5}/");
-
-    validate($_POST["Città_cliente"], "City was not entered", "/\w+/");
-
-    validate($_POST["Provincia_cliente"], "Province was not entered", "/\w+/");
-
-    validate($_POST["Regione_cliente"], "Region was not entered", "/\w+/");
-
-    validate($_POST["Tel_cliente"], "Phone number was not entered", "/^[^A-Za-z\n]+$/");
-
-    if (trim($_POST["Email_cliente"]) === "") {
-        alert('Email was not entered');
-    } else {
-        if (!filter_var($_POST["Email_cliente"], FILTER_VALIDATE_EMAIL)) {
-            alert('Email was not entered correctly');
-        }
-    }
-
-    // 3. Identity Document
-    validate($_POST["TipoDoc_cliente"], "Document type was not selected");
-
-    validate($_POST["NumDoc_cliente"], "Document number was not entered", "/^[0-9 ]+$/");
-
-    validate($_POST["DataRilascioDoc_cliente"], "Document issue date was not entered");
-
-    validate($_POST["DataScadDoc_cliente"], "Document expiry date was not entered");
-
-    validate($_POST["EnteEmittenteDoc_cliente"], "Issuing authority was not entered", "/[A-Za-z, 0-9]+/");
-
-    validate($_FILES["UploadDoc_cliente"]["name"], "Document was not uploaded");
-
-    // 4. Situazione Lavorativa
-    validate($_POST["Occupazione_cliente"], "Occupation was not entered");
-
-    validate($_POST["RAL_cliente"], "Gross Annual Income was not entered");
-
-    // 5. Consensi
-    validate($_POST["accetta_termine"], "You have not accepted the Terms and Conditions");
-
-    validate($_POST["accetta_privacy"], "You have not consented to the Processing of personal data");
-
-
-    // 6. Account
-    validate($_POST["PersonalID_cliente"], "Personal-ID was not entered", "/^[0-9]{10}$/");
-
-    validate($_POST["Password_cliente"], "Password was not entered");
-
-    // Fine validazione — dati validi
-
-
-    $uploadDir = "uploads/";
-    $allowedMimeTypes = ['application/pdf', 'image/jpeg', 'image/png'];
-    $maxFileSize = 5 * 1024 * 1024; // 5MB
-
-    $file = $_FILES["UploadDoc_cliente"];
-
-    if ($file["error"] !== UPLOAD_ERR_OK) {
-        alert("Error during file upload.");
-    }
-
-    // Check file size
-    if ($file["size"] > $maxFileSize) {
-        alert("The file is too large. Maximum 5MB allowed.");
-    }
-
-    // Check MIME type
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeType = finfo_file($finfo, $file["tmp_name"]);
-    finfo_close($finfo);
-
-    if (!in_array($mimeType, $allowedMimeTypes)) {
-        alert("Unsupported file type. Only PDF, JPG and PNG are allowed");
-    }
-
-    // Sanitize and rename the file
-    $originalName = basename($file["name"]);
-    $extension = pathinfo($originalName, PATHINFO_EXTENSION);
-    $uniqueName = uniqid("doc_", true) . "." . $extension;
-    $targetPath = $uploadDir . $uniqueName;
-
-    // Ensure upload directory exists
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
-    }
-
-    // Move the file
-    if (!move_uploaded_file($file["tmp_name"], $targetPath)) {
-        alert("Error saving the file on the server.");
-    }
-
-
-    //Connessione al database
-    $conn = new mysqli('localhost', 'root', '', 'user_registration');
-
-    if ($conn->connect_error) {
-        die("Connection failed: ".$conn->connect_error);
-    }
-
-    $postdata = [];
-
-    foreach ($_POST as $ind => $val) {
-        $postdata[$ind] = $val;
-    }
-
-    $postdata["Password_cliente"] = password_hash($postdata["Password_cliente"], PASSWORD_DEFAULT);
-
-    $columns = implode(", ", array_keys($postdata)); 
-    $placeholders = str_repeat("?, ", count($postdata) - 1) . "?";
-    $sql = "INSERT INTO users ($columns) VALUES ($placeholders)";
-
-    $stmt = $conn->prepare($sql);
-
-    $typeStr = '';
-    $values = [];
-    foreach ($postdata as $key => $value) {
-        $typeStr .= 's';  
-        $values[] = $value;
-    }
-
-    $stmt->bind_param($typeStr, ...$values);
-
-    if ($stmt->execute()) {
-        $nome_cliente = urlencode($postdata["Nome_cliente"]);
-        $cognome_cliente = urlencode($postdata["Cognome_cliente"]);
-        header("Location: HomePage.html?success=true&nome=$nome_cliente&cognome=$cognome_cliente");
-        exit;
-    } else {
-        alert("There was an error: " . $stmt->error);
-    }
-}
-
-?>
-
         <form action="Registrazione_eng.php" accept-charset="UTF-8" method="post" target="_self"
         enctype="multipart/form-data">
 
@@ -444,5 +267,182 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         It is an identifier for your account.
     </div>
     <!--Questo div appare sotto l'etichetta 'Personal-ID' quando l'utente ci va sopra con il mouse.-->
+
+<?php
+function alert($msg) {
+    echo '<script>alert(\''.$msg.'\');</script>';
+    exit;
+}
+
+function validate($postdatum, $errorMessage, $regexp = "/.*/") {
+
+    /*La variabile regexp ha il valore default sopra perché voglio che sia una variabilie opzionale.
+    Non tutti dati POST hanno un regexp contro il quale devono essere confrontati.*/
     
+    if (trim($postdatum)==="") {
+        alert($errorMessage);
+        
+    /* La funzione trim() rimuove gli spazi bianchi (e altri caratteri) all'inizio e alla
+    fine di una stringa. Serve per evitare input vuoti o con soli spazi.*/
+
+    } else {
+        if (!preg_match($regexp, $postdatum)) {
+            alert($errorMessage . ' correctly');
+        }
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    // 1. Personal Information
+    validate($_POST["Nome_cliente"], "First name was not entered", "/\w+/");
+
+    validate($_POST["Cognome_cliente"], "Last name was not entered", "/\w+/");
+
+    validate($_POST["DOB_cliente"], "Date of birth was not entered");
+
+    validate($_POST["POB_cliente"], "Place of birth was not entered");
+
+    validate($_POST["CF_cliente"], "Tax code was not entered", "/[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]/");
+
+    validate($_POST["Nazion_cliente"], "Nationality was not entered", "/\w+/");
+
+    validate($_POST["Cittadinanza_cliente"], "Citizenship was not entered", "/\w+/");
+
+    // 2. Contact Information
+    validate($_POST["Residenza_cliente"], 'Residential address was not entered', "/[A-Za-z ,0-9]+/");
+
+    validate($_POST["CAP_cliente"], "Postal code was not entered", "/[0-9]{5}/");
+
+    validate($_POST["Città_cliente"], "City was not entered", "/\w+/");
+
+    validate($_POST["Provincia_cliente"], "Province was not entered", "/\w+/");
+
+    validate($_POST["Regione_cliente"], "Region was not entered", "/\w+/");
+
+    validate($_POST["Tel_cliente"], "Phone number was not entered", "/^[^A-Za-z\n]+$/");
+
+    if (trim($_POST["Email_cliente"]) === "") {
+        alert('Email was not entered');
+    } else {
+        if (!filter_var($_POST["Email_cliente"], FILTER_VALIDATE_EMAIL)) {
+            alert('Email was not entered correctly');
+        }
+    }
+
+    // 3. Identity Document
+    validate($_POST["TipoDoc_cliente"], "Document type was not selected");
+
+    validate($_POST["NumDoc_cliente"], "Document number was not entered", "/^[0-9 ]+$/");
+
+    validate($_POST["DataRilascioDoc_cliente"], "Document issue date was not entered");
+
+    validate($_POST["DataScadDoc_cliente"], "Document expiry date was not entered");
+
+    validate($_POST["EnteEmittenteDoc_cliente"], "Issuing authority was not entered", "/[A-Za-z, 0-9]+/");
+
+    validate($_FILES["UploadDoc_cliente"]["name"], "Document was not uploaded");
+
+    // 4. Situazione Lavorativa
+    validate($_POST["Occupazione_cliente"], "Occupation was not entered");
+
+    validate($_POST["RAL_cliente"], "Gross Annual Income was not entered");
+
+    // 5. Consensi
+    validate($_POST["accetta_termine"], "You have not accepted the Terms and Conditions");
+
+    validate($_POST["accetta_privacy"], "You have not consented to the Processing of personal data");
+
+
+    // 6. Account
+    validate($_POST["PersonalID_cliente"], "Personal-ID was not entered", "/^[0-9]{10}$/");
+
+    validate($_POST["Password_cliente"], "Password was not entered");
+
+    // Fine validazione — dati validi
+
+
+    $uploadDir = "uploads/";
+    $allowedMimeTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+    $maxFileSize = 5 * 1024 * 1024; // 5MB
+
+    $file = $_FILES["UploadDoc_cliente"];
+
+    if ($file["error"] !== UPLOAD_ERR_OK) {
+        alert("Error during file upload.");
+    }
+
+    // Check file size
+    if ($file["size"] > $maxFileSize) {
+        alert("The file is too large. Maximum 5MB allowed.");
+    }
+
+    // Check MIME type
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimeType = finfo_file($finfo, $file["tmp_name"]);
+    finfo_close($finfo);
+
+    if (!in_array($mimeType, $allowedMimeTypes)) {
+        alert("Unsupported file type. Only PDF, JPG and PNG are allowed");
+    }
+
+    // Sanitize and rename the file
+    $originalName = basename($file["name"]);
+    $extension = pathinfo($originalName, PATHINFO_EXTENSION);
+    $uniqueName = uniqid("doc_", true) . "." . $extension;
+    $targetPath = $uploadDir . $uniqueName;
+
+    // Ensure upload directory exists
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    // Move the file
+    if (!move_uploaded_file($file["tmp_name"], $targetPath)) {
+        alert("Error saving the file on the server.");
+    }
+
+
+    //Connessione al database
+    $conn = new mysqli('localhost', 'root', '', 'user_registration');
+
+    if ($conn->connect_error) {
+        die("Connection failed: ".$conn->connect_error);
+    }
+
+    $postdata = [];
+
+    foreach ($_POST as $ind => $val) {
+        $postdata[$ind] = $val;
+    }
+
+    $postdata["Password_cliente"] = password_hash($postdata["Password_cliente"], PASSWORD_DEFAULT);
+
+    $columns = implode(", ", array_keys($postdata)); 
+    $placeholders = str_repeat("?, ", count($postdata) - 1) . "?";
+    $sql = "INSERT INTO users ($columns) VALUES ($placeholders)";
+
+    $stmt = $conn->prepare($sql);
+
+    $typeStr = '';
+    $values = [];
+    foreach ($postdata as $key => $value) {
+        $typeStr .= 's';  
+        $values[] = $value;
+    }
+
+    $stmt->bind_param($typeStr, ...$values);
+
+    if ($stmt->execute()) {
+        $nome_cliente = urlencode($postdata["Nome_cliente"]);
+        $cognome_cliente = urlencode($postdata["Cognome_cliente"]);
+        header("Location: HomePage.html?success=true&nome=$nome_cliente&cognome=$cognome_cliente");
+        exit;
+    } else {
+        alert("There was an error: " . $stmt->error);
+    }
+}
+
+?>
+
 </body>

@@ -49,185 +49,6 @@
         </span>
         <hr>
 
-<?php
-function alert($msg) {
-    echo '<script>alert(\''.$msg.'\');</script>';
-    exit;
-}
-
-function validate($postdatum, $errorMessage, $regexp = "/.*/") {
-
-    /*La variabile regexp ha il valore default sopra perché voglio che sia una variabilie opzionale.
-    Non tutti dati POST hanno un regexp contro il quale devono essere confrontati.*/
-    
-    if (trim($postdatum)==="") {
-        alert($errorMessage);
-        
-    /* La funzione trim() rimuove gli spazi bianchi (e altri caratteri) all'inizio e alla
-    fine di una stringa. Serve per evitare input vuoti o con soli spazi.*/
-
-    } else {
-        if (!preg_match($regexp, $postdatum)) {
-            alert($errorMessage . ' correttamente');
-        }
-    }
-} 
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
-    // 1. Informazioni Anagrafiche
-    validate($_POST["Nome_cliente"], "Il nome non è stato inserito", "/\w+/");
-
-    validate($_POST["Cognome_cliente"], "Il cognome non è stato inserito", "/\w+/");
-
-    validate($_POST["DOB_cliente"], "La data di nascita non è stata inserita");
-
-    validate($_POST["POB_cliente"], "Il luogo di nascita non è stato inserito");
-
-    validate($_POST["CF_cliente"], "Il codice fiscale non è stato inserito", "/[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]/");
-
-    validate($_POST["Nazion_cliente"], "La nazionalità non è stata inserita", "/\w+/");
-
-    validate($_POST["Cittadinanza_cliente"], "La cittadinanza non è stata inserita", "/\w+/");
-
-    // 2. Contatti
-    validate($_POST["Residenza_cliente"], 'L\\\'indirizzo di residenza non è stato inserito', "/[A-Za-z ,0-9]+/");
-
-    validate($_POST["CAP_cliente"], "Il CAP non è stato inserito", "/[0-9]{5}/");
-
-    validate($_POST["Città_cliente"], "La città non è stata inserita", "/\w+/");
-
-    validate($_POST["Provincia_cliente"], "La provincia non è stata inserita", "/\w+/");
-
-    validate($_POST["Regione_cliente"], "La regione non è stata inserita", "/\w+/");
-
-    validate($_POST["Tel_cliente"], "Il numero di telefono non è stato inserito", "/^[^A-Za-z\n]+$/");
-
-    if (trim($_POST["Email_cliente"])==="") {
-        alert('L\\\'email non è stata inserita');
-    } else {
-        if (!filter_var($_POST["Email_cliente"], FILTER_VALIDATE_EMAIL)) {
-            alert('L\\\'email non è stata inserita correttamente');
-        }
-    }
-
-    // 3. Documento d'identità
-    validate($_POST["TipoDoc_cliente"], "Il tipo di documento non è stato selezionato");
-
-    validate($_POST["NumDoc_cliente"], "Il numero del documento non è stato inserito", "/^[0-9 ]+$/");
-
-    validate($_POST["DataRilascioDoc_cliente"], "La data di rilascio del documento non è stata inserita");
-
-    validate($_POST["DataScadDoc_cliente"], "La data di scadenza del documento non è stata inserita");
-
-    validate($_POST["EnteEmittenteDoc_cliente"], 'L\\\'ente emittente non è stato inserito', "/[A-Za-z, 0-9]+/");
-
-    validate($_FILES["UploadDoc_cliente"]["name"], "Il documento non è stato caricato");
-
-    // 4. Situazione Lavorativa
-    validate($_POST["Occupazione_cliente"], "L'occupazione non è stata selezionata");
-
-    validate($_POST["RAL_cliente"], "Il reddito annuo lordo non è stato selezionato");
-
-    // 5. Consensi
-    validate($_POST["accetta_termine"], "Non hai accettato i termini e condizioni");
-
-    validate($_POST["accetta_privacy"], "Non hai acconsentito al trattamento dei dati personali");
-
-
-    // 6. Account
-    validate($_POST["PersonalID_cliente"], "Personal-ID non inserito", "/^[0-9]{10}$/");
-
-    validate($_POST["Password_cliente"], "Password non inserita");
-
-    // Fine validazione — dati validi
-
-    $uploadDir = "uploads/";
-    $allowedMimeTypes = ['application/pdf', 'image/jpeg', 'image/png'];
-    $maxFileSize = 5 * 1024 * 1024; // 5MB
-
-    $file = $_FILES["UploadDoc_cliente"];
-
-    if ($file["error"] !== UPLOAD_ERR_OK) {
-        alert("Errore durante l'upload del file.");
-    }
-
-    // Check file size
-    if ($file["size"] > $maxFileSize) {
-        alert("Il file è troppo grande. Massimo 5MB.");
-    }
-
-    // Check MIME type
-    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-    $mimeType = finfo_file($finfo, $file["tmp_name"]);
-    finfo_close($finfo);
-
-    if (!in_array($mimeType, $allowedMimeTypes)) {
-        alert("Tipo di file non supportato. Solo PDF, JPG e PNG.");
-    }
-
-    // Sanitize and rename the file
-    $originalName = basename($file["name"]);
-    $extension = pathinfo($originalName, PATHINFO_EXTENSION);
-    $uniqueName = uniqid("doc_", true) . "." . $extension;
-    $targetPath = $uploadDir . $uniqueName;
-
-    // Ensure upload directory exists
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
-    }
-
-    // Move the file
-    if (!move_uploaded_file($file["tmp_name"], $targetPath)) {
-        alert("Errore nel salvataggio del file sul server.");
-    }
-
-
-    //Connessione al database
-    $conn = new mysqli('localhost', 'root', '', 'user_registration');
-
-    if ($conn->connect_error) {
-        alert("Connection failed: ".$conn->connect_error);
-    }
-
-    $postdata = [];
-
-    foreach ($_POST as $ind => $val) {
-        $postdata[$ind] = $val;
-    }
-
-    $postdata["Password_cliente"] = password_hash($postdata["Password_cliente"], PASSWORD_DEFAULT);
-
-    $columns = implode(", ", array_keys($postdata)); 
-    $placeholders = str_repeat("?, ", count($postdata) - 1) . "?";
-    $sql = "INSERT INTO users ($columns) VALUES ($placeholders)";
-
-    $stmt = $conn->prepare($sql);
-
-    $typeStr = '';
-    $values = [];
-    foreach ($postdata as $key => $value) {
-        $typeStr .= 's';  
-        $values[] = $value;
-    }
-
-    $stmt->bind_param($typeStr, ...$values);
-
-    if ($stmt->execute()) {
-        $nome_cliente = urlencode($postdata["Nome_cliente"]);
-        $cognome_cliente = urlencode($postdata["Cognome_cliente"]);
-        header("Location: HomePage.html?success=true&nome=$nome_cliente&cognome=$cognome_cliente");
-        exit;
-    } else {
-        alert("C'è stato un errore: " . $stmt->error);
-        $stmt->close();
-        $conn->close();
-    }
-    
-}
-
-?>
-
         <form action="Registrazione.php" accept-charset="UTF-8" method="post" target="_self"
         enctype="multipart/form-data">
             <!-- 1. Informazioni Anagrafiche -->
@@ -445,5 +266,183 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         secondo momento. È un identificativo per il vostro account.
     </div>
     <!--Questo div appare sotto l'etichetta 'Personal-ID' quando l'utente ci va sopra con il mouse.-->
+<?php
+function alert($msg) {
+    echo '<script>alert(\''.$msg.'\');</script>';
+    exit;
+}
+
+function validate($postdatum, $errorMessage, $regexp = "/.*/") {
+
+    /*La variabile regexp ha il valore default sopra perché voglio che sia una variabilie opzionale.
+    Non tutti dati POST hanno un regexp contro il quale devono essere confrontati.*/
     
+    if (trim($postdatum)==="") {
+        alert($errorMessage);
+        
+    /* La funzione trim() rimuove gli spazi bianchi (e altri caratteri) all'inizio e alla
+    fine di una stringa. Serve per evitare input vuoti o con soli spazi.*/
+
+    } else {
+        if (!preg_match($regexp, $postdatum)) {
+            alert($errorMessage . ' correttamente');
+        }
+    }
+} 
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    // 1. Informazioni Anagrafiche
+    validate($_POST["Nome_cliente"], "Il nome non è stato inserito", "/\w+/");
+
+    validate($_POST["Cognome_cliente"], "Il cognome non è stato inserito", "/\w+/");
+
+    validate($_POST["DOB_cliente"], "La data di nascita non è stata inserita");
+
+    validate($_POST["POB_cliente"], "Il luogo di nascita non è stato inserito");
+
+    validate($_POST["CF_cliente"], "Il codice fiscale non è stato inserito", "/[A-Z]{6}[0-9]{2}[A-L]((?<=[ACEGHJL])([0-2][1-9]|10|20|3[01])|(?<=[DFIK])([0-2][1-9]|10|20|30)|(?<=B)([0-1][1-9]|10|2[0-8]))[A-Z][0-9]{3}[A-Z]/");
+
+    validate($_POST["Nazion_cliente"], "La nazionalità non è stata inserita", "/\w+/");
+
+    validate($_POST["Cittadinanza_cliente"], "La cittadinanza non è stata inserita", "/\w+/");
+
+    // 2. Contatti
+    validate($_POST["Residenza_cliente"], 'L\\\'indirizzo di residenza non è stato inserito', "/[A-Za-z ,0-9]+/");
+
+    validate($_POST["CAP_cliente"], "Il CAP non è stato inserito", "/[0-9]{5}/");
+
+    validate($_POST["Città_cliente"], "La città non è stata inserita", "/\w+/");
+
+    validate($_POST["Provincia_cliente"], "La provincia non è stata inserita", "/\w+/");
+
+    validate($_POST["Regione_cliente"], "La regione non è stata inserita", "/\w+/");
+
+    validate($_POST["Tel_cliente"], "Il numero di telefono non è stato inserito", "/^[^A-Za-z\n]+$/");
+
+    if (trim($_POST["Email_cliente"])==="") {
+        alert('L\\\'email non è stata inserita');
+    } else {
+        if (!filter_var($_POST["Email_cliente"], FILTER_VALIDATE_EMAIL)) {
+            alert('L\\\'email non è stata inserita correttamente');
+        }
+    }
+
+    // 3. Documento d'identità
+    validate($_POST["TipoDoc_cliente"], "Il tipo di documento non è stato selezionato");
+
+    validate($_POST["NumDoc_cliente"], "Il numero del documento non è stato inserito", "/^[0-9 ]+$/");
+
+    validate($_POST["DataRilascioDoc_cliente"], "La data di rilascio del documento non è stata inserita");
+
+    validate($_POST["DataScadDoc_cliente"], "La data di scadenza del documento non è stata inserita");
+
+    validate($_POST["EnteEmittenteDoc_cliente"], 'L\\\'ente emittente non è stato inserito', "/[A-Za-z, 0-9]+/");
+
+    validate($_FILES["UploadDoc_cliente"]["name"], "Il documento non è stato caricato");
+
+    // 4. Situazione Lavorativa
+    validate($_POST["Occupazione_cliente"], "L'occupazione non è stata selezionata");
+
+    validate($_POST["RAL_cliente"], "Il reddito annuo lordo non è stato selezionato");
+
+    // 5. Consensi
+    validate($_POST["accetta_termine"], "Non hai accettato i termini e condizioni");
+
+    validate($_POST["accetta_privacy"], "Non hai acconsentito al trattamento dei dati personali");
+
+
+    // 6. Account
+    validate($_POST["PersonalID_cliente"], "Personal-ID non inserito", "/^[0-9]{10}$/");
+
+    validate($_POST["Password_cliente"], "Password non inserita");
+
+    // Fine validazione — dati validi
+
+    $uploadDir = "uploads/";
+    $allowedMimeTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+    $maxFileSize = 5 * 1024 * 1024; // 5MB
+
+    $file = $_FILES["UploadDoc_cliente"];
+
+    if ($file["error"] !== UPLOAD_ERR_OK) {
+        alert("Errore durante l'upload del file.");
+    }
+
+    // Check file size
+    if ($file["size"] > $maxFileSize) {
+        alert("Il file è troppo grande. Massimo 5MB.");
+    }
+
+    // Check MIME type
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimeType = finfo_file($finfo, $file["tmp_name"]);
+    finfo_close($finfo);
+
+    if (!in_array($mimeType, $allowedMimeTypes)) {
+        alert("Tipo di file non supportato. Solo PDF, JPG e PNG.");
+    }
+
+    // Sanitize and rename the file
+    $originalName = basename($file["name"]);
+    $extension = pathinfo($originalName, PATHINFO_EXTENSION);
+    $uniqueName = uniqid("doc_", true) . "." . $extension;
+    $targetPath = $uploadDir . $uniqueName;
+
+    // Ensure upload directory exists
+    if (!is_dir($uploadDir)) {
+        mkdir($uploadDir, 0755, true);
+    }
+
+    // Move the file
+    if (!move_uploaded_file($file["tmp_name"], $targetPath)) {
+        alert("Errore nel salvataggio del file sul server.");
+    }
+
+
+    //Connessione al database
+    $conn = new mysqli('localhost', 'root', '', 'user_registration');
+
+    if ($conn->connect_error) {
+        alert("Connection failed: ".$conn->connect_error);
+    }
+
+    $postdata = [];
+
+    foreach ($_POST as $ind => $val) {
+        $postdata[$ind] = $val;
+    }
+
+    $postdata["Password_cliente"] = password_hash($postdata["Password_cliente"], PASSWORD_DEFAULT);
+
+    $columns = implode(", ", array_keys($postdata)); 
+    $placeholders = str_repeat("?, ", count($postdata) - 1) . "?";
+    $sql = "INSERT INTO users ($columns) VALUES ($placeholders)";
+
+    $stmt = $conn->prepare($sql);
+
+    $typeStr = '';
+    $values = [];
+    foreach ($postdata as $key => $value) {
+        $typeStr .= 's';  
+        $values[] = $value;
+    }
+
+    $stmt->bind_param($typeStr, ...$values);
+
+    if ($stmt->execute()) {
+        $nome_cliente = urlencode($postdata["Nome_cliente"]);
+        $cognome_cliente = urlencode($postdata["Cognome_cliente"]);
+        header("Location: HomePage.html?success=true&nome=$nome_cliente&cognome=$cognome_cliente");
+        exit;
+    } else {
+        alert("C'è stato un errore: " . $stmt->error);
+        $stmt->close();
+        $conn->close();
+    }
+    
+}
+
+?>
+
 </body>
