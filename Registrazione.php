@@ -220,10 +220,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit;
     } else {
         alert("C'è stato un errore: " . $stmt->error);
+        $stmt->close();
+        $conn->close();
     }
+    
 }
-$stmt->close();
-$conn->close();
 
 ?>
 
