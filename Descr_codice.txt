@@ -1,0 +1,30 @@
+Banca Marco Polo
+⦁	Ogni file HTML ed ogni file PHP ha un suo clone in lingua Inglese, il cui nome finisce con _eng, ad esempio Login.html è la pagina di Login in italiano, mentre Login_eng.html è la pagina di Login in inglese.
+⦁	Le webpages HomePage.html, ChiSiamo.html, Personal.html, Aziende.html, Termini_e_condizioni.html e Privacy_policy.html hanno tutte lo stesso "stile" (navbar orizzontale sopra, footer sotto).
+⦁	Le pagine logni e registrazione invece hanno un altro stile (Logo a sinistra con sfondo blu, form a destra).
+⦁	C'è un unico file CSS (che non sia quello di Bootstrap) i cui stili vengono applicati su tutte le webpages. Questo file si chiama "Stili.css".
+⦁	Ci sono 3 file Javascript (Javascript.js, Javascript__login.js, Javascript__reg.js).
+
+Webpages HomePage.html, ChiSiamo.html, Personal.html, Aziende.html, Termini_e_condizioni.html e Privacy_policy.html (e le loro versioni inglesi):
+Il Javascript di queste pagine si trova nel file "Javascript.js".
+Da riga 18 fino a riga 63 sono presenti gli elementi che si vedono nella barra orizzontale fissata sopra alla webpage (e il bottone 'Menu' che si vede solo nella versione cellulari).
+Da riga 65 a 87 invece sono presenti gli elementi che corrispondono alla menu laterale (che si attiva solo quando si clicca sul bottone 'Menu' nella versione cellulari).
+Da riga 89 a 99 sono presenti la barra grigia sottostante alla barra di navigazione posta in alto, e il bottone per cambiare la lingua.
+Nelle righe successive è presente il contenuto principale della webpage in questione (testo, e qualche volta anche l'immagine).
+Le ultime righe sono dedicate al footer.
+
+Webpages Registrazione.html e Login.html (e le loro versioni inglesi):
+Il javascript di queste due pagine si trova in Javascript__registrazione.js e in Javascript__login.js, rispettivamente.
+Da riga 17 a 38 è presente il lato sinistro della webpage (logo, sfondo blu, sfondo bianco, bottone cambio lingua).
+Il resto del codice invece corrisponde alla parte destra della webpage.
+
+File Registrazione.php e Login.php (e le loro versioni inglesi):
+L'HTML di queste due pagine è identico a quello dei loro file HTML omonimi.
+Il codice PHP che sta nel form riempie i campi precedentemente riempiti dall'utente nel caso dove l'utente abbia provato a mandare il form con dati incompleti/errati (così che l'utente non deve riempire tutto il form di nuovo).
+Per la pagina registrazione, il codice PHP che sta dopo tutto l'HTML (ma prima del tag di chiusura </body>) prima valida tutti i dati POST immessi, gli salva nel database e, se non ci sono errori, rimanda l'utente alla pagina Home con l'alert "Registrazione avvenuta con successo per $Nome $Cognome!".
+Per la pagina di login, il codice PHP controlla se l'username immesso dall'utente esiste già nel database, e poi controlla se la password è corretta. Se non ci sono errori, rimanda l'utente alla pagina Home con l'alert "Login avvenuto con successo per $Nome $Cognome!".
+
+Stili.css
+Con eccezione degli elementi il cui id finisce per "__login&reg", da riga 1 fino a riga 313 sono presenti solo gli stili degli elementi nelle pagine con le stesso stile di HomePage.html (vedere il secondo punto sopra a questo documento). Osservare che la media query di interesse per queste pagine inizia in riga 174.
+Da riga 315 fino a riga 587 sono presenti gli stili degli elementi nelle pagine di login e registrazione.
+Dalla riga 590 in poi sono presenti gli stili del footer delle pagine con lo stesso stile di HomePage.html.
